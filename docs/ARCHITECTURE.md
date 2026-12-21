@@ -7,7 +7,8 @@ The source of truth is the authored project. All timing uses integer frame indic
 3. `composition.py` serializes validated shapes once and samples each layer at the requested tick. Labels are escaped.
 4. `pipeline.py` stages outputs next to the destination. It publishes the run by renaming the completed directory after encoding succeeds. Use one writer per destination.
 5. `encoding.py` is the optional local video adapter. It sends fixed filenames to tools on PATH without a shell. Preview export needs the SVG decoder and an H.264 encoder.
-6. `catalog.py` reports third-party candidates from a local inventory. It never imports or executes a candidate.
+6. `framing.py` calculates frame sizes, grayscale values and highlight limits. `keyframes.py` rasterizes selected ticks through local FFmpeg and stages PNGs together with any pair prompt.
+7. `catalog.py` reads pinned source revisions and file IDs. Rendering and packaging run independently of the optional Git submodules.
 
 ## Extension boundary
 

@@ -1,38 +1,72 @@
 # STINK Animation Studio
 
-![Night Shift](docs/cover.svg)
+![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-Create 2D animations offline with Python 3.11+. Animate vector layers with keyframes, then export individual SVG frames or an MP4 preview.
+**Foundation** · Python 3.11+ · CPU
 
-## Quick start
+Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
 
-From the repository root, render the four-second *Night Shift* example.
+## Render a first scene
 
-```sh
-python -m stink_studio render examples/night-shift.json out/night
-```
-
-Open `out/night/frame-000000.svg` in your browser. Each render needs a new output directory.
-
-For MP4, install FFmpeg with librsvg, libx264 and ffprobe.
-
-```sh
-python -m stink_studio render examples/night-shift.json out/movie --mp4
-```
-
-Play `out/movie/preview.mp4`.
-
-## Make your own
+Run from the checkout in a terminal. Choose a fresh destination for each render.
 
 ```sh
 python -m stink_studio init bounce.json
-```
-
-Edit the keyframes in `bounce.json`, then render and check your animation.
-
-```sh
+python -m stink_studio validate bounce.json
+python -m stink_studio plan bounce.json
 python -m stink_studio render bounce.json out/bounce
 python -m stink_studio verify bounce.json out/bounce
 ```
 
-[Project format](docs/FORMAT.md) · [Contributing](CONTRIBUTING.md) · [Apache 2.0](LICENSE)
+Open `out/bounce/frame-000030.svg` in a browser to see the ball touch the ground. Move that key in `bounce.json`, render to a second directory, and compare. Each run also contains a machine-readable manifest.
+
+## Render Night Shift
+
+The included 4-second ident uses a rotating clapper, blinking eyes, drifting vapor and a layered skyline. It is original vector artwork. The project is editable.
+
+```sh
+python -m stink_studio doctor
+python -m stink_studio render examples/night-shift.json out/night --mp4
+python -m stink_studio verify examples/night-shift.json out/night
+```
+
+This produces 120 SVGs and a silent 960 × 540 H.264 preview at 30 fps. For MP4, install FFmpeg with librsvg and libx264 plus ffprobe. If any media check is false, omit `--mp4` to export SVGs only.
+
+## Prepare keyframes
+
+With FFmpeg and librsvg installed, export the open and closed clapper as two PNGs with a single motion prompt.
+
+```sh
+python -m stink_studio prepare examples/night-shift.json out/keys --profile pair --at 0 --end 28 --prompt "Snap the clapper shut"
+```
+
+Open `0000.png` and `0001.png` in `out/keys`. The pair uses a 512 × 320 canvas and includes `prompts.txt` for external processing.
+
+For one frame, choose `source` (original size), `motion` (nearest motion canvas), `pose` (64-pixel grid) or `interpolation` (right and bottom padding to multiples of 32). Use `--gray` for monochrome or `--sharpen` to sharpen with highlight protection. On motion, pose and pair canvases, `--cover` crops the center instead of adding bars.
+
+## Use the CLI
+
+Optionally run `python -m pip install .` to register the `stink` command. Use `stink --help` to see all commands. Source execution also works without a package install. Commands emit JSON on success. Errors go to stderr with a nonzero exit code.
+
+| Command | Purpose |
+|---|---|
+| `init FILE` | Create a starter without overwriting a project |
+| `validate FILE` | Check the version, fields, bounds, shapes and timing |
+| `plan FILE` | Read dimensions, duration, layer order and key count |
+| `render FILE DIR [--mp4]` | Create a complete output directory |
+| `verify FILE DIR` | Rebuild frame hashes, check all files and inspect any preview |
+| `prepare FILE DIR` | Export PNG keyframes, with optional sizing and filters |
+| `doctor` | Check the optional local media tools |
+| `licenses` | Show source revisions, licenses and model notes |
+
+## Reference
+
+- [Project format and timing](docs/FORMAT.md)
+- [JSON Schema](stink_studio/project.schema.json)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Source map and credits](THIRD_PARTY_NOTICES.md)
+- [Contributing and testing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Release history](CHANGELOG.md)
+
+[Apache 2.0](LICENSE) · [Third-party licenses](THIRD_PARTY_NOTICES.md#license-texts)

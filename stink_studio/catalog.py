@@ -1,6 +1,7 @@
-"""Read-only candidate inventory. Entries cannot register executable code."""
+"""Read the versioned source map without importing external code."""
 from importlib.resources import files
 import json
+import re
 
 from .project import IDENT, require
 
@@ -14,7 +15,16 @@ def inventory():
                 "inventory", "invalid or duplicate entry")
         caps.add(cap)
         repos.add(repo)
+        require(all(re.fullmatch(r"[0-9a-f]{40}", row[key])
+                    for key in ("revision", "code_sha", "license_sha")),
+                cap, "invalid source identifier")
+        require(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo)
+                and all(part not in {"", ".", ".."} for part in row["code_path"].split("/")),
+                cap, "invalid source path")
+        require(row["usage"] in {"adapted", "file_exchange", "reference"}
+                and (row["usage"] == "adapted") == bool(row.get("function")),
+                cap, "invalid source usage")
         require(row["state"] in {"review", "hold"} and row["code"] and row["review"]
-                and row["license_url"].startswith(f"https://github.com/{repo}/blob/"),
+                and row["license_url"].startswith(f"https://github.com/{repo}/blob/{row['revision']}/"),
                 cap, "invalid license record")
     return records

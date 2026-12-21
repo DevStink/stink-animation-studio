@@ -1,6 +1,6 @@
 # Working on STINK Animation Studio
 
-Write short, task-oriented public docs for this standalone animation tool. Keep internal plans and unused features out of the README.
+Write short, task-oriented public docs for this standalone animation tool. Keep internal plans and unused features out of the README. When shortening policy text, preserve the technical references, attribution and test coverage.
 
 - Keep the CLI, public modules and project fields capability-oriented. Name the actual source of external implementations and models in attribution and review files.
 - Read docs/FORMAT.md before changing time or geometry. Keep the exclusive end tick and the zero-based frame filenames. Version any incompatible change.

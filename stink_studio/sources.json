@@ -2,165 +2,271 @@
   {
     "capability": "inbetweening",
     "source": "Doubiiu/ToonCrafter",
-    "license_url": "https://github.com/Doubiiu/ToonCrafter/blob/main/LICENSE",
+    "license_url": "https://github.com/Doubiiu/ToonCrafter/blob/b0c47ff339c5e5ec45b84d0c6587850f242d41ef/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
     "review": "The official model card also names Apache-2.0. Pin the exact checkpoint and check base models and assets before distribution.",
-    "extra": "https://huggingface.co/Doubiiu/ToonCrafter"
+    "extra": "https://huggingface.co/Doubiiu/ToonCrafter",
+    "revision": "b0c47ff339c5e5ec45b84d0c6587850f242d41ef",
+    "code_path": "scripts/evaluation/inference.py",
+    "code_sha": "334a9843376905ecdc1f96db5bbeb289d64acf3d",
+    "license_sha": "3ec467e1d7fb12cd1a0aab9711ecb5c127fd6349",
+    "usage": "file_exchange"
   },
   {
     "capability": "long_motion",
     "source": "lllyasviel/FramePack",
-    "license_url": "https://github.com/lllyasviel/FramePack/blob/main/LICENSE",
+    "license_url": "https://github.com/lllyasviel/FramePack/blob/97fe5dbe06ac1f337ece08935b1076a35eefeeb9/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
-    "review": "Review the separate video model, encoders and their geographic and commercial terms. The repository license alone does not cover all downloads."
+    "review": "Review the separate video model, encoders and their geographic and commercial terms. The repository license alone does not cover all downloads.",
+    "revision": "97fe5dbe06ac1f337ece08935b1076a35eefeeb9",
+    "code_path": "diffusers_helper/bucket_tools.py",
+    "code_sha": "dc13fdeb11f9ac87c64dda049a06b968360e7c3f",
+    "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "usage": "adapted",
+    "function": "motion_size"
   },
   {
     "capability": "motion_generation",
     "source": "guoyww/AnimateDiff",
-    "license_url": "https://github.com/guoyww/AnimateDiff/blob/main/LICENSE.txt",
+    "license_url": "https://github.com/guoyww/AnimateDiff/blob/e92bd5671ba62c0d774a32951453e328018b7c5b/LICENSE.txt",
     "code": "Apache-2.0",
     "state": "hold",
-    "review": "README states academic use. Resolve the scope of that statement and rights to motion and base weights before any promotional use."
+    "review": "README states academic use. Resolve the scope of that statement and rights to motion and base weights before any promotional use.",
+    "revision": "e92bd5671ba62c0d774a32951453e328018b7c5b",
+    "code_path": "scripts/animate.py",
+    "code_sha": "567037462fc12a0a6773d238a1ecd14913191dd6",
+    "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "usage": "reference"
   },
   {
     "capability": "rigging",
     "source": "opentoonz/opentoonz",
-    "license_url": "https://github.com/opentoonz/opentoonz/blob/master/LICENSE.txt",
+    "license_url": "https://github.com/opentoonz/opentoonz/blob/c09fc4483c18d1ae985f31ac593c92a156e47e5d/LICENSE.txt",
     "code": "BSD-3-Clause",
     "state": "review",
-    "review": "Check thirdparty and stuff/library/mypaint brushes individually. Preserve notices and do not imply endorsement."
+    "review": "Check thirdparty and stuff/library/mypaint brushes individually. Preserve notices and do not imply endorsement.",
+    "revision": "c09fc4483c18d1ae985f31ac593c92a156e47e5d",
+    "code_path": "toonz/sources/include/tgeometry.h",
+    "code_sha": "634ced727f51704e8c12a9c5ae46e692156aaa4d",
+    "license_sha": "fe02697de11649abcb64fd797a03bd1ddc24ef32",
+    "usage": "reference"
   },
   {
     "capability": "drawing",
     "source": "tahoma2d/tahoma2d",
-    "license_url": "https://github.com/tahoma2d/tahoma2d/blob/master/LICENSE.txt",
+    "license_url": "https://github.com/tahoma2d/tahoma2d/blob/0ca33cb8af95d8b1648889d336e50e23dd9cfb2b/LICENSE.txt",
     "code": "BSD-3-Clause",
     "state": "review",
-    "review": "Check thirdparty and brush licenses separately. Preserve the full contributor notice and non-endorsement terms."
+    "review": "Check thirdparty and brush licenses separately. Preserve the full contributor notice and non-endorsement terms.",
+    "revision": "0ca33cb8af95d8b1648889d336e50e23dd9cfb2b",
+    "code_path": "toonz/sources/include/tgeometry.h",
+    "code_sha": "81e0b57cd1e6f9e66f2b1a361154db1e37bd70a2",
+    "license_sha": "48335eb0b57835b51d51e6a47f91f0c05029e6dc",
+    "usage": "reference"
   },
   {
     "capability": "workflow",
     "source": "Comfy-Org/ComfyUI",
-    "license_url": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE",
+    "license_url": "https://github.com/Comfy-Org/ComfyUI/blob/ded9fbf06d2d1225e03399edb772ca5f7beef75d/LICENSE",
     "code": "GPL-3.0",
     "state": "review",
-    "review": "Review combined-work and corresponding source obligations before distribution. Check custom nodes and weights separately."
+    "review": "Review combined-work and corresponding source obligations before distribution. Check custom nodes and weights separately.",
+    "revision": "ded9fbf06d2d1225e03399edb772ca5f7beef75d",
+    "code_path": "main.py",
+    "code_sha": "d2a91ef3e6406d8df6d6850d9d21b7edcc1a2b24",
+    "license_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "usage": "reference"
   },
   {
     "capability": "pose_control",
     "source": "lllyasviel/ControlNet",
-    "license_url": "https://github.com/lllyasviel/ControlNet/blob/main/LICENSE",
+    "license_url": "https://github.com/lllyasviel/ControlNet/blob/ed85cd1e25a5ed592f7d8178495b4483de0331bf/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
-    "review": "Review the base model, pose detectors, conditioning weights and annotator licenses independently."
+    "review": "Review the base model, pose detectors, conditioning weights and annotator licenses independently.",
+    "revision": "ed85cd1e25a5ed592f7d8178495b4483de0331bf",
+    "code_path": "annotator/util.py",
+    "code_sha": "90831643d19cc1b9b0940df3d4fd4d846ba74a05",
+    "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "usage": "adapted",
+    "function": "guide_size"
   },
   {
     "capability": "coloring",
     "source": "lllyasviel/style2paints",
-    "license_url": "https://github.com/lllyasviel/style2paints/blob/master/LICENSE",
+    "license_url": "https://github.com/lllyasviel/style2paints/blob/a0d164d6a8a69fa4a87139bcd193291057f4ca39/LICENSE",
     "code": "Apache-2.0",
     "state": "hold",
-    "review": "README reserves rights to pretrained models and binary releases. Exclude those artifacts without permission."
+    "review": "README reserves rights to pretrained models and binary releases. Exclude those artifacts without permission.",
+    "revision": "a0d164d6a8a69fa4a87139bcd193291057f4ca39",
+    "code_path": "V2/server/ai.py",
+    "code_sha": "88eb4f1ab70f455bd8a2f09c144192aae919c08f",
+    "license_sha": "afc67338a4159e06d7e6b11ab5be8042f03684f2",
+    "usage": "adapted",
+    "function": "grayscale"
   },
   {
     "capability": "relighting",
     "source": "lllyasviel/IC-Light",
-    "license_url": "https://github.com/lllyasviel/IC-Light/blob/main/LICENSE",
+    "license_url": "https://github.com/lllyasviel/IC-Light/blob/bcf3f29ca85be8a4686215f477b546f5030be8b7/LICENSE",
     "code": "Apache-2.0",
     "state": "hold",
-    "review": "The default BRIA RMBG 1.4 component has a noncommercial restriction. Replace it or obtain appropriate rights and check other weights."
+    "review": "The default BRIA RMBG 1.4 component has a noncommercial restriction. Replace it or obtain appropriate rights and check other weights.",
+    "revision": "bcf3f29ca85be8a4686215f477b546f5030be8b7",
+    "code_path": "gradio_demo.py",
+    "code_sha": "eab8eac71a37802c275755f0f7dd443c4724a6ae",
+    "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "usage": "adapted",
+    "function": "cover"
   },
   {
     "capability": "storyboard",
     "source": "HVision-NKU/StoryDiffusion",
-    "license_url": "https://github.com/HVision-NKU/StoryDiffusion/blob/main/LICENSE",
+    "license_url": "https://github.com/HVision-NKU/StoryDiffusion/blob/8de45e424887766fdd84dc917436ff8605f00149/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
-    "review": "Verify each base model, identity encoder, adapter and input image. Code terms alone do not clear these assets."
+    "review": "Verify each base model, identity encoder, adapter and input image. Code terms alone do not clear these assets.",
+    "revision": "8de45e424887766fdd84dc917436ff8605f00149",
+    "code_path": "gradio_app_sdxl_specific_id_low_vram.py",
+    "code_sha": "4b1fc3334cab4c4699dd1007573672b9f56193f7",
+    "license_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "usage": "reference"
   },
   {
     "capability": "expression",
     "source": "KlingAIResearch/LivePortrait",
-    "license_url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/LICENSE",
+    "license_url": "https://github.com/KlingAIResearch/LivePortrait/blob/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/LICENSE",
     "code": "MIT with model caveat",
     "state": "hold",
-    "review": "The license calls out InsightFace detection models for noncommercial research only. Replace them or secure rights before commercial use."
+    "review": "The license calls out InsightFace detection models for noncommercial research only. Replace them or secure rights before commercial use.",
+    "revision": "9b294b3d0536135442ea73cb01e6cb3ca7029dd3",
+    "code_path": "inference.py",
+    "code_sha": "97c1436480b90917fb3799cc5efa5bcedb2dd182",
+    "license_sha": "8450f81af95aef497dd4064cdc481c54278df66b",
+    "usage": "reference"
   },
   {
     "capability": "lip_sync",
     "source": "bytedance/LatentSync",
-    "license_url": "https://github.com/bytedance/LatentSync/blob/main/LICENSE",
+    "license_url": "https://github.com/bytedance/LatentSync/blob/a229c3948406bc2cf6eaf4873e662e70c6a04746/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
-    "review": "Check face analysis, speech components and model files separately. Record performer permissions."
+    "review": "Check face analysis, speech components and model files separately. Record performer permissions.",
+    "revision": "a229c3948406bc2cf6eaf4873e662e70c6a04746",
+    "code_path": "scripts/inference.py",
+    "code_sha": "ae2ff67dffb2e73d89f3f557e9adcb6847f815e2",
+    "license_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "usage": "reference"
   },
   {
     "capability": "avatar",
     "source": "pkhungurn/talking-head-anime-3-demo",
-    "license_url": "https://github.com/pkhungurn/talking-head-anime-3-demo/blob/main/LICENSE",
+    "license_url": "https://github.com/pkhungurn/talking-head-anime-3-demo/blob/8946939ec7b417f443d7b0e3fcd97384313fcdb8/LICENSE",
     "code": "MIT",
     "state": "review",
-    "review": "Model files are CC BY 4.0. Credit the creator, link the license and note modifications when applicable. Example images have separate terms."
+    "review": "Model files are CC BY 4.0. Credit the creator, link the license and note modifications when applicable. Example images have separate terms.",
+    "revision": "8946939ec7b417f443d7b0e3fcd97384313fcdb8",
+    "code_path": "tha3/app/manual_poser.py",
+    "code_sha": "227e319653c19df8b6a8f9027b75aeb79600f06b",
+    "license_sha": "a3112b2df0ba4c714b2d9b429e29250832cddc88",
+    "usage": "reference"
   },
   {
     "capability": "line_enhancement",
     "source": "bloc97/Anime4K",
-    "license_url": "https://github.com/bloc97/Anime4K/blob/master/LICENSE",
+    "license_url": "https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/LICENSE",
     "code": "MIT",
     "state": "review",
-    "review": "Keep copyright and permission notices with copies. Check shader packages for separate components."
+    "review": "Keep copyright and permission notices with copies. Check shader packages for separate components.",
+    "revision": "7684e9586f8dcc738af08a1cdceb024cc184f426",
+    "code_path": "glsl/Restore/Anime4K_Clamp_Highlights.glsl",
+    "code_sha": "71dcf7344a7757c82867949164c650095a7b9735",
+    "license_sha": "140b2c983100845a3ad52e12d20573459d0f484c",
+    "usage": "adapted",
+    "function": "clamp_highlights"
   },
   {
     "capability": "interpolation",
     "source": "hzwer/ECCV2022-RIFE",
-    "license_url": "https://github.com/hzwer/ECCV2022-RIFE/blob/main/LICENSE",
+    "license_url": "https://github.com/hzwer/ECCV2022-RIFE/blob/5d8adbdd40e12c2c8f91930eff838aebe561c086/LICENSE",
     "code": "MIT",
     "state": "review",
-    "review": "Retain the notice for code copies. Verify the exact separately downloaded model and runtime."
+    "review": "Retain the notice for code copies. Verify the exact separately downloaded model and runtime.",
+    "revision": "5d8adbdd40e12c2c8f91930eff838aebe561c086",
+    "code_path": "inference_video.py",
+    "code_sha": "68793c0f395b1902a4afaf3f42aed33f72b93c2c",
+    "license_sha": "1c2b6ab57318ad6bc89785f839d44c5ad1be04be",
+    "usage": "adapted",
+    "function": "padded_size"
   },
   {
     "capability": "restoration",
     "source": "xinntao/Real-ESRGAN",
-    "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+    "license_url": "https://github.com/xinntao/Real-ESRGAN/blob/a4abfb2979a7bbff3f69f58f58ae324608821e27/LICENSE",
     "code": "BSD-3-Clause",
     "state": "review",
-    "review": "Preserve notices and disclaimer including binary documentation. Check the specific weights, face restoration and dependencies separately."
+    "review": "Preserve notices and disclaimer including binary documentation. Check the specific weights, face restoration and dependencies separately.",
+    "revision": "a4abfb2979a7bbff3f69f58f58ae324608821e27",
+    "code_path": "inference_realesrgan_video.py",
+    "code_sha": "c3c4d1465d552f4724092fd1b8250de1f7b0f4e8",
+    "license_sha": "552a1eeaf01f4e7077013ed3496600c608f35202",
+    "usage": "reference"
   },
   {
     "capability": "postprocessing",
     "source": "k4yt3x/video2x",
-    "license_url": "https://github.com/k4yt3x/video2x/blob/master/LICENSE",
+    "license_url": "https://github.com/k4yt3x/video2x/blob/7db9c18d6278bbad9c3eda0e4e4ae210f9a688eb/LICENSE",
     "code": "AGPL-3.0",
     "state": "review",
-    "review": "Assess distribution and network source obligations for modified versions. Review all bundled models, codecs and libraries."
+    "review": "Assess distribution and network source obligations for modified versions. Review all bundled models, codecs and libraries.",
+    "revision": "7db9c18d6278bbad9c3eda0e4e4ae210f9a688eb",
+    "code_path": "src/libvideo2x.cpp",
+    "code_sha": "c259ed0db399f5adfced025f0b63574c561ded7d",
+    "license_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+    "usage": "reference"
   },
   {
     "capability": "music",
     "source": "ACE-Music/ACE-Step",
-    "license_url": "https://github.com/ACE-Music/ACE-Step/blob/main/LICENSE",
+    "license_url": "https://github.com/ACE-Music/ACE-Step/blob/2571b814cadfee592e10db0daa14a629148981e9/LICENSE",
     "code": "Apache-2.0",
     "state": "review",
     "review": "The v1 3.5B model card lists Apache-2.0. Review the selected release and rights to prompts, recordings, lyrics and voices.",
-    "extra": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B"
+    "extra": "https://huggingface.co/ACE-Music/ACE-Step-v1-3.5B",
+    "revision": "2571b814cadfee592e10db0daa14a629148981e9",
+    "code_path": "acestep/pipeline_ace_step.py",
+    "code_sha": "a734d1a60048e2e88acd9d2f5c248247c7705899",
+    "license_sha": "beb1e19b94ac9a15ae10c36cb544478684016d5a",
+    "usage": "reference"
   },
   {
     "capability": "sound_effects",
     "source": "hkchengrex/MMAudio",
-    "license_url": "https://github.com/hkchengrex/MMAudio/blob/main/LICENSE",
+    "license_url": "https://github.com/hkchengrex/MMAudio/blob/974010a026c731054592d8f777218bd9d85a6c24/LICENSE",
     "code": "MIT",
     "state": "hold",
     "review": "Official checkpoints are CC BY-NC 4.0. Exclude them from promotional and commercial use without separate permission.",
-    "extra": "https://huggingface.co/hkchengrex/MMAudio"
+    "extra": "https://huggingface.co/hkchengrex/MMAudio",
+    "revision": "974010a026c731054592d8f777218bd9d85a6c24",
+    "code_path": "demo.py",
+    "code_sha": "9f073d6d7d558ad247519f773f325288e99a3daa",
+    "license_sha": "0ea89b1e3b1b756f25d9a9995a9b5a137647ebf4",
+    "usage": "reference"
   },
   {
     "capability": "speech",
     "source": "litagin02/Style-Bert-VITS2",
-    "license_url": "https://github.com/litagin02/Style-Bert-VITS2/blob/master/LICENSE",
+    "license_url": "https://github.com/litagin02/Style-Bert-VITS2/blob/66de777e06392c0f313600be03c43ef96658b244/LICENSE",
     "code": "AGPL-3.0",
     "state": "review",
     "review": "The text/user_dict module is LGPL v3. Review service, redistribution, voice model terms and speaker consent independently.",
-    "extra": "https://github.com/litagin02/Style-Bert-VITS2/blob/master/LGPL_LICENSE"
+    "extra": "https://github.com/litagin02/Style-Bert-VITS2/blob/master/LGPL_LICENSE",
+    "revision": "66de777e06392c0f313600be03c43ef96658b244",
+    "code_path": "style_bert_vits2/tts_model.py",
+    "code_sha": "45dc9727e4716667147940b9e9e78552c173ec64",
+    "license_sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+    "usage": "reference"
   }
 ]

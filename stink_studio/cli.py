@@ -8,6 +8,7 @@ import sys
 
 from . import __version__, encoding, pipeline
 from .catalog import inventory
+from .keyframes import prepare
 from .project import load
 from .timeline import plan
 
@@ -24,6 +25,9 @@ def execute(args):
             out.write(data)
         return {"created": str(args.project)}
     doc = load(args.project)
+    if action == "prepare":
+        return prepare(doc, args.directory, profile=args.profile, at=args.at, end=args.end,
+                       prompt=args.prompt, crop=args.cover, gray=args.gray, sharpen=args.sharpen)
     if action == "validate":
         return {"valid": True, "format": doc["format"]}
     if action == "plan":
@@ -38,7 +42,18 @@ def main(argv=None):
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
-    sub.add_parser("licenses", help="List third-party candidates and open licensing questions")
+    sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    export = sub.add_parser("prepare", help="Prepare PNG keyframes from a project")
+    export.add_argument("project", type=Path)
+    export.add_argument("directory", type=Path)
+    export.add_argument("--at", type=int, default=0, help="First tick, starting at zero")
+    export.add_argument("--profile", default="source",
+                        choices=["source", "motion", "pose", "pair", "interpolation"])
+    export.add_argument("--end", type=int, help="Last tick for a pair")
+    export.add_argument("--prompt", help="One line of motion direction for a pair")
+    export.add_argument("--cover", action="store_true", help="Fill the canvas with a centered crop")
+    export.add_argument("--gray", action="store_true", help="Export an 8-bit grayscale image")
+    export.add_argument("--sharpen", action="store_true", help="Sharpen and limit bright halos")
     for action, help_text in [
         ("init", "Write a new starter project"),
         ("validate", "Check project structure and limits"),

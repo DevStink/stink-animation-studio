@@ -90,7 +90,10 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(len(rows), 20)
         self.assertEqual({r["capability"] for r in rows if r["state"] == "hold"},
                          {"coloring", "expression", "motion_generation", "relighting", "sound_effects"})
+        notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text("utf-8")
         for row in rows:
+            self.assertIn(row["license_url"], notices)
+            self.assertIn(f"https://github.com/{row['source']}/blob/{row['revision']}/{row['code_path']}", notices)
             self.assertRegex(row["license_url"], r"/blob/[^/]+/LICENSE(?:\.txt)?$")
         self.assertEqual(len({row["license_url"] for row in rows}), len(rows))
 
