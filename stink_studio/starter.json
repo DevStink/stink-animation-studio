@@ -1,0 +1,38 @@
+{
+  "format": "stink/1",
+  "name": "First bounce",
+  "width": 640, "height": 360, "fps": 30, "frames": 60,
+  "background": "#100B20",
+  "layers": [
+    {
+      "id": "ground",
+      "shapes": [{"kind": "path", "d": "M 60 302 L 580 302 L 580 305 L 60 305 Z", "fill": "#9578FF"}],
+      "keys": [{"at": 0}]
+    },
+    {
+      "id": "shadow",
+      "shapes": [{"kind": "ellipse", "cx": 0, "cy": 0, "rx": 52, "ry": 6, "fill": "#A583FF"}],
+      "keys": [
+        {"at": 0, "x": 320, "y": 302, "scale": 0.35, "opacity": 0.25, "ease": "smooth"},
+        {"at": 30, "x": 320, "y": 302, "ease": "smooth"},
+        {"at": 60, "x": 320, "y": 302, "scale": 0.35, "opacity": 0.25}
+      ]
+    },
+    {
+      "id": "ball",
+      "shapes": [
+        {"kind": "ellipse", "cx": 0, "cy": 0, "rx": 42, "ry": 42, "fill": "#C7FF22"},
+        {"kind": "ellipse", "cx": -13, "cy": -17, "rx": 12, "ry": 8, "fill": "#FFFFFF"}
+      ],
+      "keys": [
+        {"at": 0, "x": 320, "y": 60},
+        {"at": 10, "x": 320, "y": 82.22},
+        {"at": 20, "x": 320, "y": 148.89},
+        {"at": 30, "x": 320, "y": 260},
+        {"at": 40, "x": 320, "y": 148.89},
+        {"at": 50, "x": 320, "y": 82.22},
+        {"at": 60, "x": 320, "y": 60}
+      ]
+    }
+  ]
+}
