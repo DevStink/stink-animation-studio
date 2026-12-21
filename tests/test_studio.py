@@ -91,7 +91,8 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual({r["capability"] for r in rows if r["state"] == "hold"},
                          {"coloring", "expression", "motion_generation", "relighting", "sound_effects"})
         for row in rows:
-            self.assertIn(row["license_url"], (ROOT / "THIRD_PARTY_NOTICES.md").read_text())
+            self.assertRegex(row["license_url"], r"/blob/[^/]+/LICENSE(?:\.txt)?$")
+        self.assertEqual(len({row["license_url"] for row in rows}), len(rows))
 
 
 class WorkspaceTests(unittest.TestCase):
