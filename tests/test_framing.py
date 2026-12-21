@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 import zlib
 
-from stink_studio import encoding, framing
+from stink_studio import encoding, framing, rig
 from stink_studio.catalog import inventory
 from stink_studio.cli import main
 from stink_studio.keyframes import prepare
@@ -51,15 +51,20 @@ class SourceTests(unittest.TestCase):
                          {"inbetweening"})
         self.assertEqual({r["function"] for r in rows if r["usage"] == "adapted"},
                          {"motion_size", "guide_size", "grayscale", "cover",
-                          "clamp_highlights", "padded_size"})
+                          "clamp_highlights", "padded_size", "compose", "project_point"})
         for row in rows:
             if row["usage"] == "adapted":
-                self.assertTrue(callable(getattr(framing, row["function"])))
+                module = rig if row["capability"] in {"rigging", "drawing"} else framing
+                self.assertTrue(callable(getattr(module, row["function"])))
 
     def test_notices(self):
         notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text("utf-8")
         for credit in ("Copyright (c) 2019-2021 bloc97", "Copyright  (c)  Megvii  Inc."):
             self.assertIn(credit, notices)
+        self.assertEqual(notices.count('BSD 3-Clause "New" or "Revised" License'), 2)
+        self.assertIn("John Dancel", notices)
+        self.assertIn("Jeremy Bullock", notices)
+        self.assertIn("DWANGO Co., Ltd.", notices)
         self.assertEqual(notices.count("Permission is hereby granted"), 2)
         self.assertEqual(notices.count("THE SOFTWARE IS PROVIDED"), 2)
 

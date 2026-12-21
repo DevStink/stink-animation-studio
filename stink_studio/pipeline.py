@@ -26,8 +26,8 @@ def filename(i):
     return f"frame-{i:06}.svg"
 
 
-def metadata(doc, hashes, preview):
-    return {"studio": __version__, "project_sha256": digest(packed(doc)), "plan": plan(doc),
+def metadata(doc, hashes, preview, version=__version__):
+    return {"studio": version, "project_sha256": digest(packed(doc)), "plan": plan(doc),
             "frame_sha256": hashes, "preview_sha256": preview}
 
 
@@ -38,6 +38,8 @@ def render(doc, target, mp4=False):
         missing = [name for name, ok in encoding.doctor().items() if not ok]
         require(not missing, "mp4", f"missing {missing}")
     scene = Composition(doc)
+    if scene.rig:
+        scene.rig.audit()
     require((len(scene.frame(0)) + 100 * len(doc["layers"])) * doc["frames"] <= 512_000_000,
             "plan", "estimated SVG output exceeds 512 MB")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -45,8 +47,11 @@ def render(doc, target, mp4=False):
         work = Path(tmp) / "stage"
         work.mkdir()
         hashes = []
+        total = 0
         for i in range(doc["frames"]):
             data = scene.frame(i)
+            total += len(data)
+            require(total <= 512_000_000, "render", "SVG output exceeds 512 MB")
             (work / filename(i)).write_bytes(data)
             hashes.append(digest(data))
         preview = None
@@ -72,6 +77,8 @@ def verify(doc, target):
         allowed.add("preview.mp4")
     require(entries == allowed, "files", f"unexpected or missing {sorted(entries ^ allowed)[:4]}")
     scene = Composition(doc)
+    if scene.rig:
+        scene.rig.audit()
     hashes = []
     for i in range(doc["frames"]):
         path = folder / filename(i)
@@ -80,7 +87,10 @@ def verify(doc, target):
         hashes.append(expected)
     preview = file_digest(folder / "preview.mp4") if "preview.mp4" in entries else None
     expected = packed(metadata(doc, hashes, preview)) + b"\n"
-    require(file_digest(folder / "manifest.json") == digest(expected), "manifest", "run mismatch")
+    actual = file_digest(folder / "manifest.json")
+    if doc["format"] == "stink/1" and actual != digest(expected):
+        expected = packed(metadata(doc, hashes, preview, "0.1.0")) + b"\n"
+    require(actual == digest(expected), "manifest", "run mismatch")
     if preview:
         encoding.inspect(folder, doc)
     return {"verified": len(hashes), "preview_checked": bool(preview)}

@@ -55,6 +55,8 @@ def prepare(doc, target, *, profile="source", at=0, end=None, prompt=None,
     require(not target.exists() and not target.is_symlink(), str(target), "destination exists")
     target.parent.mkdir(parents=True, exist_ok=True)
     scene = Composition(doc)
+    if scene.rig:
+        scene.rig.audit()
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         folder = Path(tmp)
         out = folder / "frames"

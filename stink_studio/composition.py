@@ -1,6 +1,7 @@
 """A constrained vector backend. Input cannot reference external media or scripts."""
 from html import escape
 from .timeline import pose
+from .rig import Rig
 from .project import require
 
 
@@ -19,6 +20,10 @@ def element(s):
 class Composition:
     def __init__(self, doc):
         self.doc = doc
+        self.rig = Rig(doc) if doc["format"] == "stink/2" else None
+        self.drawings = {layer["id"]: {key: "".join(map(element, shapes))
+                                      for key, shapes in layer.get("drawings", {}).items()}
+                         for layer in doc["layers"]}
         w, h = doc["width"], doc["height"]
         self.start = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
                       f'viewBox="0 0 {w} {h}"><title>{escape(doc["name"])}</title>'
@@ -29,7 +34,16 @@ class Composition:
     def frame(self, tick):
         require(type(tick) is int and 0 <= tick < self.doc["frames"], "tick", "out of range")
         out = [self.start]
+        state = self.rig.sample(tick) if self.rig else None
         for name, keys, content in self.layers:
+            if state:
+                part = state[name]
+                matrix = " ".join(format(v, ".15g") for v in part["matrix"])
+                if part["drawing"] != "base":
+                    content = self.drawings[name][part["drawing"]]
+                out.append(f'<g id="{name}" opacity="{part["opacity"]}" '
+                           f'transform="matrix({matrix})">{content}</g>')
+                continue
             p = pose(keys, tick)
             out.append(f'<g id="{name}" opacity="{p["opacity"]}" transform="'
                        f'translate({p["x"]} {p["y"]}) rotate({p["angle"]}) scale({p["scale"]})">'

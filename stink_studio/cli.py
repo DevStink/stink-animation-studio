@@ -10,6 +10,7 @@ from . import __version__, encoding, pipeline
 from .catalog import inventory
 from .keyframes import prepare
 from .project import load
+from .rig import Rig
 from .timeline import plan
 
 
@@ -25,6 +26,16 @@ def execute(args):
             out.write(data)
         return {"created": str(args.project)}
     doc = load(args.project)
+    if action == "rig":
+        rig = Rig(doc)
+        if args.master:
+            rig.compare(Rig(load(args.master)))
+        if args.at is not None:
+            return rig.sample(args.at)
+        report = rig.audit()
+        if args.master:
+            report["master_matched"] = True
+        return report
     if action == "prepare":
         return prepare(doc, args.directory, profile=args.profile, at=args.at, end=args.end,
                        prompt=args.prompt, crop=args.cover, gray=args.gray, sharpen=args.sharpen)
@@ -43,6 +54,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
     sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    rig = sub.add_parser("rig", help="Check every joint and reference pose or inspect one frame")
+    rig.add_argument("project", type=Path)
+    rig.add_argument("--master", type=Path, help="Compare design and attachments to a reference project")
+    rig.add_argument("--at", type=int, help="Return world transforms and landmarks at one tick")
     export = sub.add_parser("prepare", help="Prepare PNG keyframes from a project")
     export.add_argument("project", type=Path)
     export.add_argument("directory", type=Path)

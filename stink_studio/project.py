@@ -77,9 +77,10 @@ def shape(item, loc):
 
 
 def validate(doc):
+    v2 = isinstance(doc, dict) and doc.get("format") == "stink/2"
     fields(doc, "project", ["format", "name", "width", "height", "fps", "frames",
-                            "background", "layers"])
-    require(doc["format"] == "stink/1", "format", "expected stink/1")
+                            "background", "layers"] + (["character"] if v2 else []))
+    require(doc["format"] in ("stink/1", "stink/2"), "format", "expected stink/1 or stink/2")
     require(isinstance(doc["name"], str) and 1 <= len(doc["name"]) <= 100
             and doc["name"].isprintable(), "name", "expected a printable title")
     for axis in ("width", "height"):
@@ -92,7 +93,8 @@ def validate(doc):
     ids = set()
     for n, layer in enumerate(doc["layers"]):
         loc = f"layers[{n}]"
-        fields(layer, loc, ["id", "shapes", "keys"])
+        options = ["pivot", "landmarks", "joint", "limits", "max_step", "drawings", "exposures"]
+        fields(layer, loc, ["id", "shapes", "keys"], options if v2 else [])
         name = layer["id"]
         require(isinstance(name, str) and IDENT.fullmatch(name) and name not in ids,
                 loc + ".id", "expected a unique layer identifier")
@@ -114,6 +116,9 @@ def validate(doc):
             for field, (lo, hi, _) in CHANNELS.items():
                 if field in key:
                     number(key[field], k + "." + field, lo, hi)
+    if v2:
+        from .rig import check_character
+        check_character(doc)
     return doc
 
 

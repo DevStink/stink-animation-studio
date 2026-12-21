@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 · Character Master and rigging · 2026-12-22
 
+- Added anchored 2D joints, local pivots, drawing exposures and reference poses.
+- Added whole-shot motion checks and design comparison against a master character.
+- Included the Rooftop Wave scene with an articulated five-digit hand.
+- Preserved v1 project rendering and verification of 0.1.0 manifests.
 - Added PNG keyframe export, motion and guide sizes, frame padding, center crop, grayscale and highlight protection.
 - Restored the CLI reference and source map with pinned revisions for all twenty optional sources.
 

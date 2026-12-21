@@ -1,5 +1,7 @@
 # Project format v1
 
+For projects with an articulated character, see [format v2](CHARACTERS.md).
+
 A project is one UTF-8 JSON object up to 2,000,000 bytes. Save it under any filename. See [the minimal project](../stink_studio/starter.json) and [the structural schema](../stink_studio/project.schema.json). The CLI additionally checks duplicate fields, integer tokens, text, identifiers, vector grammar, cross-field invariants and resource limits.
 
 | Field | Meaning |

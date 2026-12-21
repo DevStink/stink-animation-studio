@@ -14,6 +14,8 @@ The source of truth is the authored project. All timing uses integer frame indic
 
 Expose the requested capability, such as pose control, in a project. Keep vendor selection, paths and build settings in the local runtime. Do not accept command strings from content. Add a capability only with a runnable implementation, sample, failure test, provenance and licensing review. Record unavailable backends explicitly. Never silently replace a missing model with a simulated result.
 
-## Proposed next step
+## Character pipeline
 
-Character profiles would define reference assets, drawing substitutions, anatomical landmarks and approved poses in a new versioned format. Preserve existing v1 timing and loading. Reference artwork, private datasets and credentials stay outside this distribution.
+`rig.py` evaluates the parent graph separately from paint order. A world transform places each local pivot exactly at its parent landmark. The same transform drives SVG rendering and landmark inspection. Tests check the serialized matrices against independently rotated points.
+
+Character projects use [format v2](CHARACTERS.md). Validation checks the data structure and graph. A full rig audit runs before a render, PNG export or verification. Legacy vector projects retain their transform strings and support manifests written by 0.1.0.

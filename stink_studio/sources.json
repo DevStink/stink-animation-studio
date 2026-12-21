@@ -51,7 +51,8 @@
     "code_path": "toonz/sources/include/tgeometry.h",
     "code_sha": "634ced727f51704e8c12a9c5ae46e692156aaa4d",
     "license_sha": "fe02697de11649abcb64fd797a03bd1ddc24ef32",
-    "usage": "reference"
+    "usage": "adapted",
+    "function": "compose"
   },
   {
     "capability": "drawing",
@@ -64,7 +65,8 @@
     "code_path": "toonz/sources/include/tgeometry.h",
     "code_sha": "81e0b57cd1e6f9e66f2b1a361154db1e37bd70a2",
     "license_sha": "48335eb0b57835b51d51e6a47f91f0c05029e6dc",
-    "usage": "reference"
+    "usage": "adapted",
+    "function": "project_point"
   },
   {
     "capability": "workflow",

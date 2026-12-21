@@ -2,9 +2,22 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**Foundation** · Python 3.11+ · CPU
+**0.2.0** · Python 3.11+ · CPU
 
 Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
+
+## Animate a character
+
+[Rooftop Wave](examples/rooftop-wave.json) is a six-second loop. Pip raises a hand, waves and blinks. The shoulder drives the elbow, wrist and 14 finger segments.
+
+```sh
+python -m stink_studio rig examples/rooftop-wave.json
+python -m stink_studio rig examples/rooftop-wave.json --at 75
+python -m stink_studio render examples/rooftop-wave.json out/wave --mp4
+python -m stink_studio verify examples/rooftop-wave.json out/wave
+```
+
+Play `out/wave/preview.mp4`. To make a second shot, copy the JSON and edit the keys or exposure times. Run `python -m stink_studio rig shot.json --master examples/rooftop-wave.json` to check the new shot against the original artwork and joint layout. See [Character Master and rigging](docs/CHARACTERS.md).
 
 ## Render a first scene
 
@@ -53,6 +66,7 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 | `init FILE` | Create a starter without overwriting a project |
 | `validate FILE` | Check the version, fields, bounds, shapes and timing |
 | `plan FILE` | Read dimensions, duration, layer order and key count |
+| `rig FILE [--at T] [--master FILE]` | Inspect a frame or check every joint and reference pose |
 | `render FILE DIR [--mp4]` | Create a complete output directory |
 | `verify FILE DIR` | Rebuild frame hashes, check all files and inspect any preview |
 | `prepare FILE DIR` | Export PNG keyframes, with optional sizing and filters |
@@ -62,7 +76,7 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 ## Reference
 
 - [Project format and timing](docs/FORMAT.md)
-- [JSON Schema](stink_studio/project.schema.json)
+- JSON schemas for [vector projects](stink_studio/project.schema.json) and [character projects](stink_studio/character.schema.json)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Source map and credits](THIRD_PARTY_NOTICES.md)
 - [Contributing and testing](CONTRIBUTING.md)

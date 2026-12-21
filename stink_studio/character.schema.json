@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STINK Animation Studio character project v2",
+  "description": "Structural checks. Use the CLI for exact vector grammar, key times, identifiers and resource bounds.",
+  "$defs": {
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18000
+        },
+        "x": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -20000,
+          "maximum": 20000
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 32
+        },
+        "angle": {
+          "type": "number",
+          "minimum": -3600,
+          "maximum": 3600
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "hold",
+            "smooth"
+          ]
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "keys",
+        "shapes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shape"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        },
+        "joint": {
+          "type": "object",
+          "required": [
+            "parent",
+            "anchor"
+          ],
+          "properties": {
+            "parent": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+            },
+            "anchor": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "pivot": {
+          "$ref": "#/$defs/point"
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -3600,
+            "maximum": 3600
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "max_step": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "landmarks": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/point"
+          },
+          "minProperties": 1,
+          "maxProperties": 32
+        },
+        "drawings": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/shape"
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "minProperties": 1,
+          "maxProperties": 32
+        },
+        "exposures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "drawing"
+            ],
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 17999
+              },
+              "drawing": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      },
+      "dependentRequired": {
+        "drawings": [
+          "exposures"
+        ],
+        "exposures": [
+          "drawings"
+        ],
+        "max_step": [
+          "landmarks"
+        ]
+      },
+      "if": {
+        "required": [
+          "joint"
+        ]
+      },
+      "then": {
+        "properties": {
+          "keys": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "x"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "y"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "fill",
+            "cx",
+            "cy",
+            "rx",
+            "ry"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ellipse"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cx": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "cy": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "rx": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 20000
+            },
+            "ry": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 20000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "fill",
+            "text",
+            "x",
+            "y",
+            "size"
+          ],
+          "properties": {
+            "kind": {
+              "const": "label"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+            },
+            "x": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -20000,
+              "maximum": 20000
+            },
+            "size": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 20000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "fill",
+            "d"
+          ],
+          "properties": {
+            "kind": {
+              "const": "path"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "d": {
+              "type": "string",
+              "pattern": "^M [-0-9. MLCQZ]+$",
+              "maxLength": 8192
+            }
+          }
+        }
+      ]
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -20000,
+        "maximum": 20000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "pose": {
+      "type": "object",
+      "required": [
+        "id",
+        "at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 17999
+        },
+        "angles": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": -3600,
+            "maximum": 3600
+          },
+          "minProperties": 1,
+          "maxProperties": 128
+        },
+        "drawings": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "minProperties": 1,
+          "maxProperties": 128
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "angles"
+          ]
+        },
+        {
+          "required": [
+            "drawings"
+          ]
+        }
+      ]
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "id",
+        "root",
+        "poses"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+        },
+        "poses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pose"
+          },
+          "minItems": 1,
+          "maxItems": 128
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "clearances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "a",
+              "b",
+              "min"
+            ],
+            "properties": {
+              "a": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,47}\\.[a-z][a-z0-9_-]{0,47}$"
+              },
+              "b": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,47}\\.[a-z][a-z0-9_-]{0,47}$"
+              },
+              "min": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "name",
+    "width",
+    "height",
+    "fps",
+    "frames",
+    "background",
+    "layers",
+    "character"
+  ],
+  "properties": {
+    "format": {
+      "const": "stink/2"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 4096,
+      "multipleOf": 2
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18000
+    },
+    "background": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "character": {
+      "$ref": "#/$defs/character"
+    }
+  }
+}

@@ -10,6 +10,8 @@
 - **relighting** · [lllyasviel/IC-Light](https://github.com/lllyasviel/IC-Light/blob/bcf3f29ca85be8a4686215f477b546f5030be8b7/gradio_demo.py) · [Apache-2.0](https://github.com/lllyasviel/IC-Light/blob/bcf3f29ca85be8a4686215f477b546f5030be8b7/LICENSE) — `cover` computes the scale and center crop for FFmpeg using the geometry from `resize_and_center_crop`.
 - **line enhancement** · [bloc97/Anime4K](https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/glsl/Restore/Anime4K_Clamp_Highlights.glsl) · [MIT](https://github.com/bloc97/Anime4K/blob/7684e9586f8dcc738af08a1cdceb024cc184f426/LICENSE) — `clamp_highlights` converts the shader’s horizontal and vertical five-sample maxima and luma correction into CPU passes on RGB bytes.
 - **interpolation** · [hzwer/ECCV2022-RIFE](https://github.com/hzwer/ECCV2022-RIFE/blob/5d8adbdd40e12c2c8f91930eff838aebe561c086/inference_video.py) · [MIT](https://github.com/hzwer/ECCV2022-RIFE/blob/5d8adbdd40e12c2c8f91930eff838aebe561c086/LICENSE) — `padded_size` adapts scale-one alignment for right and bottom padding in FFmpeg.
+- **rigging** · [opentoonz/opentoonz](https://github.com/opentoonz/opentoonz/blob/c09fc4483c18d1ae985f31ac593c92a156e47e5d/toonz/sources/include/tgeometry.h) · [BSD-3-Clause](https://github.com/opentoonz/opentoonz/blob/c09fc4483c18d1ae985f31ac593c92a156e47e5d/LICENSE.txt) — [`compose`](stink_studio/rig.py) adapts the parent–child matrix product from the documented TAffine formulas to SVG coefficient order.
+- **drawing** · [tahoma2d/tahoma2d](https://github.com/tahoma2d/tahoma2d/blob/0ca33cb8af95d8b1648889d336e50e23dd9cfb2b/toonz/sources/include/tgeometry.h) · [BSD-3-Clause](https://github.com/tahoma2d/tahoma2d/blob/0ca33cb8af95d8b1648889d336e50e23dd9cfb2b/LICENSE.txt) — [`project_point`](stink_studio/rig.py) adapts the point transform used to locate joints and landmarks from the documented TAffine formulas to SVG coefficient order.
 
 ## File exchange
 
@@ -17,11 +19,9 @@
 
 ## Additional source references
 
-These 13 projects are linked for development. Their engines are inactive.
+These 11 projects are linked for development. Their engines are inactive.
 
 - **motion generation** · [guoyww/AnimateDiff](https://github.com/guoyww/AnimateDiff/blob/e92bd5671ba62c0d774a32951453e328018b7c5b/scripts/animate.py) · [Apache-2.0](https://github.com/guoyww/AnimateDiff/blob/e92bd5671ba62c0d774a32951453e328018b7c5b/LICENSE.txt)
-- **rigging** · [opentoonz/opentoonz](https://github.com/opentoonz/opentoonz/blob/c09fc4483c18d1ae985f31ac593c92a156e47e5d/toonz/sources/include/tgeometry.h) · [BSD-3-Clause](https://github.com/opentoonz/opentoonz/blob/c09fc4483c18d1ae985f31ac593c92a156e47e5d/LICENSE.txt)
-- **drawing** · [tahoma2d/tahoma2d](https://github.com/tahoma2d/tahoma2d/blob/0ca33cb8af95d8b1648889d336e50e23dd9cfb2b/toonz/sources/include/tgeometry.h) · [BSD-3-Clause](https://github.com/tahoma2d/tahoma2d/blob/0ca33cb8af95d8b1648889d336e50e23dd9cfb2b/LICENSE.txt)
 - **workflow** · [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI/blob/ded9fbf06d2d1225e03399edb772ca5f7beef75d/main.py) · [GPL-3.0](https://github.com/Comfy-Org/ComfyUI/blob/ded9fbf06d2d1225e03399edb772ca5f7beef75d/LICENSE)
 - **storyboard** · [HVision-NKU/StoryDiffusion](https://github.com/HVision-NKU/StoryDiffusion/blob/8de45e424887766fdd84dc917436ff8605f00149/gradio_app_sdxl_specific_id_low_vram.py) · [Apache-2.0](https://github.com/HVision-NKU/StoryDiffusion/blob/8de45e424887766fdd84dc917436ff8605f00149/LICENSE)
 - **expression** · [KlingAIResearch/LivePortrait](https://github.com/KlingAIResearch/LivePortrait/blob/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/inference.py) · [MIT with model caveat](https://github.com/KlingAIResearch/LivePortrait/blob/9b294b3d0536135442ea73cb01e6cb3ca7029dd3/LICENSE)
@@ -40,7 +40,7 @@ Each link points to a specific file at the revision recorded in [sources.json](s
 <details>
 <summary>Component and model notes</summary>
 
-The review states below refer to full engines and related assets. The six adaptations above use utility code only.
+The review states below refer to full engines and related assets. The eight adaptations above use utility code only.
 
 - **inbetweening** (review) — The official model card also names Apache-2.0. Pin the exact checkpoint and check base models and assets before distribution. [Reference](https://huggingface.co/Doubiiu/ToonCrafter)
 - **long_motion** (review) — Review the separate video model, encoders and their geographic and commercial terms. The repository license alone does not cover all downloads.
@@ -150,6 +150,97 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+</details>
+
+<details>
+<summary>Character geometry · opentoonz/opentoonz</summary>
+
+```text
+Some of code in this repository is derived from thirdparty libraries.
+For files in the "thirdparty" directory: Please consult with the licenses in the appropriate READMEs or source codes.
+For files in the "stuff/library/mypaint brushes" directory: Please see the licenses in stuff/library/mypaint brushes/Licenses.txt.
+For portions adapted from Tahoma2D: Please see the notices in stuff/doc/Tahoma2D-LICENSE.txt.
+
+- - - - - - - - - - - - - - - -
+
+OpenToonz
+
+All contributions by DWANGO:
+Copyright (c) 2016 - 2026, DWANGO Co., Ltd.
+All rights reserved.
+
+All other contributions:
+Copyright (c) 2016 - 2026, the respective contributors.
+All rights reserved.
+
+Each contributor holds copyright over their respective contributions.
+The project versioning (Git) records all such contribution source information.
+
+
+LICENSE
+
+BSD 3-Clause "New" or "Revised" License
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+</details>
+
+<details>
+<summary>Character geometry · tahoma2d/tahoma2d</summary>
+
+```text
+Some of code in this repository is derived from thirdparty libraries.
+For files in the "thirdparty" directory: Please consult with the licenses in the appropriate READMEs or source codes.
+For files in the "stuff/library/mypaint brushes" directory: Please see the licenses in stuff/library/mypaint brushes/Licenses.txt.
+
+- - - - - - - - - - - - - - - -
+
+Tahoma2D
+
+All contributions by John Dancel:
+Copyright (c) 2016 - 2023, John Dancel
+All rights reserved.
+
+All contributions by Jeremy Bullock:
+Copyright (c) 2016 - 2023, Jeremy Bullock
+All rights reserved.
+
+All contributions by DWANGO:
+Copyright (c) 2016 - 2023, DWANGO Co., Ltd.
+All rights reserved.
+
+All other contributions:
+Copyright (c) 2016 - 2023, the respective contributors.
+All rights reserved.
+
+Each contributor holds copyright over their respective contributions.
+The project versioning (Git) records all such contribution source information.
+
+
+LICENSE
+
+BSD 3-Clause "New" or "Revised" License
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 </details>
