@@ -98,6 +98,22 @@ def voice(event, rng):
             x = (next(dark)*.65+next(noise)*.44+next(air)*.14)*exp(-26*t)*(1-exp(-800*t))
         elif name == "hat":
             x = next(air)*exp(-70*t)*(1-exp(-2300*t))
+        elif name == "step":
+            # Damped sole strike followed by a wet scrape.
+            thud = sin(tau*(86*variant*t + 1.38*(1-exp(-93*t))))
+            x = ((thud+.75*next(dark))*exp(-33*t) + .35*next(noise)*exp(-19*t)
+                 + .21*next(air)*exp(-((t-.056)/.034)**2))*(1-exp(-1700*t))
+        elif name == "rush":
+            x = sin(pi*u)**2*(next(dark)+.52*u*next(noise)+.16*u*u*next(air))
+        elif name == "sneeze":
+            q = tau*(450*t-395*t*t)
+            x = (.5*sin(q+sin(2*q))*exp(-14*t) + .82*next(noise)*exp(-10*t)
+                 + .44*next(dark)*exp(-8*t)+.29*next(air)*exp(-13*t))*(1-exp(-630*t))
+        elif name == "burst":
+            q = tau*(54*t + 2.6*(1-exp(-40*t)))
+            x = (sin(q)*exp(-6*t)+.72*next(dark)*exp(-10*t)
+                 + (.23*next(noise)+.15*next(air))*(.76+.24*sin(113*t))*exp(-4*t))
+            x *= 1-exp(-450*t)
         elif name == "wing":
             # Two short, unequal air pulses at each folded wing drawing.
             env = exp(-((u-.18*variant)/.158)**2) + .57*exp(-((u-.57)/(.19*variant))**2)

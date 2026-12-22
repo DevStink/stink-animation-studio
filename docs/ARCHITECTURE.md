@@ -33,3 +33,9 @@ The stage uses original vector effects and the existing rig transforms. The opti
 ## Sound
 
 `audio.py` compiles the same rig states used for picture into sample offsets and continuous gain curves. `synthesis.py` generates the original score and effects in stereo using the standard library. [Sound projects](AUDIO.md) add two files to the atomic render. The optional encoder takes the rendered WAV and requires AAC support for these projects. Verification regenerates both files and checks the encoded stream clocks, sample rate, channel count and audio duration.
+
+## Generative shots and exposure sheets
+
+`generation.py` validates conditioning, identifies the snapshot and passes the seed, prompt and optional reference frames to a lazy-loaded video pipeline. Runtime paths come from CLI flags. The vector renderer stays independent of the optional packages.
+
+`film.py` handles [film timing](GENERATION.md) for sampled images and for drawings supplied as sheets. Both publish PNGs, a manifest and an encoded preview from a temporary directory. The optional stereo score uses the absolute frame clock. Verification checks the recorded assets and can replay the original sheets without a GPU.

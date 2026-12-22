@@ -11,7 +11,7 @@ from .catalog import inventory
 from .keyframes import prepare
 from .motion import bake
 from .environment import stage
-from .project import load
+from .project import load, read_json
 from .rig import Rig
 from .timeline import plan
 
@@ -27,6 +27,18 @@ def execute(args):
         with args.project.open("xb") as out:
             out.write(data)
         return {"created": str(args.project)}
+    if action in ("engines", "generate", "expose", "check-film"):
+        from . import film, generation
+        if action == "engines":
+            return generation.runtime()
+        source = read_json(args.project)
+        if action == "check-film":
+            return film.verify(source, args.directory, args.sheet or ())
+        if action == "expose":
+            return film.render(source, args.directory, sheets=args.sheet)
+        generation.check_request(source)
+        return film.render(source, args.directory, weights=args.weights, first=args.first,
+                           last=args.last, offload=args.offload)
     doc = load(args.project)
     if action == "sound":
         return stage(doc, args.audio, args.output, section="audio")
@@ -62,6 +74,20 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
     sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    sub.add_parser("engines", help="Inspect the optional video inference runtime")
+    for name, help_text in (("generate", "Run local video diffusion"),
+                            ("expose", "Assemble a film from animation sheets"),
+                            ("check-film", "Check generated frames, sound and encoded video")):
+        job = sub.add_parser(name, help=help_text)
+        job.add_argument("project", type=Path)
+        job.add_argument("directory", type=Path)
+        if name == "generate":
+            job.add_argument("--weights", required=True, type=Path)
+            job.add_argument("--first", type=Path)
+            job.add_argument("--last", type=Path)
+            job.add_argument("--offload", action="store_true")
+        if name in ("expose", "check-film"):
+            job.add_argument("--sheet", action="append", type=Path, required=name == "expose")
     sound = sub.add_parser("sound", help="Bind sound cues and a score to a character shot")
     sound.add_argument("project", type=Path)
     sound.add_argument("audio", type=Path)
@@ -106,7 +132,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         print(json.dumps(execute(args), indent=2))
-    except (OSError, ValueError, subprocess.SubprocessError, ZeroDivisionError) as exc:
+    except (OSError, ValueError, subprocess.SubprocessError, ZeroDivisionError, ImportError, RuntimeError) as exc:
         print(f"stink: {exc}", file=sys.stderr)
         return 1
     return 0

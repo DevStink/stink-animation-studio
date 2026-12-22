@@ -1,0 +1,13 @@
+{
+  "format": "stink/generation/1",
+  "mode": "endpoints",
+  "prompt": "Continuous hand-drawn animation, steady camera. The little glowing butterfly glides down in a shallow arc to rest on Pip's raised index fingertip. His wrist relaxes as the insect touches down and its wings close. Preserve the silhouette, number of fingers, striped cuff, linework, character proportions and rooftop lighting from both keyframes.",
+  "negative": "text, watermark, camera cut, extra fingers, merged digits, duplicate butterfly, sudden change of style",
+  "width": 1280,
+  "height": 720,
+  "fps": 16,
+  "frames": 33,
+  "steps": 50,
+  "guidance": 5.0,
+  "seed": 145321
+}

@@ -6,6 +6,7 @@ from .rig import Rig, identifier, point, project_point
 
 RATE = 48000
 DURATIONS = {"wing": .094, "blink": .065, "touch": .95, "lift": .63,
+             "step": .21, "rush": .48, "sneeze": .36, "burst": .8,
              "keys": 1.6, "bass": .84, "pluck": .95, "kick": .37, "brush": .23, "hat": .077}
 
 

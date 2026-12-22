@@ -2,9 +2,21 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.5.0** · Python 3.11+ · CPU
+**0.6.0** · Python 3.11+ · Offline CPU core · Optional CUDA inference
 
-Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
+Animate a rig, time a sequence of drawings or direct a shot with a local video model. Mix sound on the picture clock and check the exported frames.
+
+## Generate a shot
+
+The experimental video engine takes a text prompt, a starting image or a pair of keyframes. Check the local runtime before using a separately installed model.
+
+```sh
+python -m stink_studio engines
+python -m stink_studio generate examples/chase.generation.json out/run --weights "$TEXT_DIR" --offload
+python -m stink_studio check-film examples/chase.generation.json out/run
+```
+
+[Set up inference or assemble a film from PNG sheets on CPU](docs/GENERATION.md) · [Edit the six-shot Rooftop Chase timeline](examples/rooftop-chase.film.json)
 
 ## Add sound to a shot
 
@@ -102,6 +114,10 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 
 | Command | Purpose |
 |---|---|
+| `engines` | Check optional inference packages and device support |
+| `generate FILE DIR --weights PATH` | Sample a shot with optional first and last images |
+| `expose FILE DIR --sheet PNG` | Read one sheet per shot in order |
+| `check-film FILE DIR` | Check a film and optionally replay its sheets |
 | `init FILE` | Create a starter without overwriting a project |
 | `validate FILE` | Check the version, fields, bounds, shapes and timing |
 | `plan FILE` | Read dimensions, duration, layer order and key count |

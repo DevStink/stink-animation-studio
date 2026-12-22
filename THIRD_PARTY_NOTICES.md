@@ -1,6 +1,16 @@
 # Sources and credits
 
-[Frame preparation](stink_studio/framing.py) runs locally. [PNG export](stink_studio/keyframes.py) uses the installed [FFmpeg](https://www.ffmpeg.org/legal.html). Video verification uses ffprobe. Model inference is external.
+[Frame preparation](stink_studio/framing.py) runs locally. [PNG export](stink_studio/keyframes.py) uses the installed [FFmpeg](https://www.ffmpeg.org/legal.html). Video verification uses ffprobe. The optional video runtime is installed separately.
+
+## Optional video models
+
+[Local inference](stink_studio/generation.py) uses the public [Diffusers pipeline API](https://huggingface.co/docs/diffusers/api/pipelines/wan) with PyTorch, Transformers, Accelerate, safetensors, Pillow, SentencePiece and ftfy. The [video extra](pyproject.toml) lists the packages. The distribution contains the adapter and example requests. Operators supply their own local snapshots.
+
+The following Wan-AI model cards identify the intended checkpoint families and list Apache-2.0 as of 2026-12-22.
+
+- Text input · [2.1 T2V 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers)
+- First frame · [2.1 I2V 14B 480P](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers)
+- First and last frames · [2.1 FLF2V 14B 720P](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P-diffusers)
 
 ## Adapted functions
 

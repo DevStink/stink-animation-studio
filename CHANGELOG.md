@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 · Generative animation · 2026-12-22
+
+- Added experimental local video diffusion with text, initial-image and endpoint conditioning.
+- Added editable cel exposures, stereo timing, input fingerprints and source replay for film exports.
+- Scored six shots of Rooftop Chase with 89 selected drawings, footsteps, air movement, a sneeze and a burst of light.
+- Verified the sheet workflow on CPU. CUDA inference awaits a hardware run.
+
 ## 0.5.0 · Audio and sound effects · 2026-12-22
 
 - Added drawing cues, contact transitions, motion-driven fabric noise and stereo ambience.

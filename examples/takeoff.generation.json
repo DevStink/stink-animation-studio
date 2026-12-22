@@ -1,0 +1,13 @@
+{
+  "format": "stink/generation/1",
+  "mode": "image",
+  "prompt": "Locked camera. In a single animated shot the green butterfly gently opens its wings, lifts off from the tip of the raised index finger and loops toward the upper right. Pip watches it fly. His finger relaxes and the wrist lowers slightly. Keep his identity, hand shape and the moonlit skyline stable. The glow on his fingertip fades as the insect flies away.",
+  "negative": "text, watermark, jump cut, duplicate insect, extra fingers, sliding hand, flicker",
+  "width": 832,
+  "height": 480,
+  "fps": 16,
+  "frames": 49,
+  "steps": 50,
+  "guidance": 5.0,
+  "seed": 145322
+}

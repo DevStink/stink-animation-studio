@@ -1,0 +1,13 @@
+{
+  "format": "stink/generation/1",
+  "mode": "text",
+  "prompt": "A single side-tracking shot in a hand-drawn animated film at blue hour. Pip, a black skunk with a white swept forelock and bright green eyes, runs right across wet tiled roofs. Black hoodie with lime strings, dark shorts and green-soled sneakers. A luminous green butterfly floats ahead. Pip lowers his hips, plants one foot at the edge, jumps across an alley and lands softly. His striped tail follows through. Warm lanterns ripple in the puddles. Keep his entire silhouette in frame.",
+  "negative": "text, watermark, camera cut, duplicate character, frozen motion, extra limbs, fused fingers, sliding feet",
+  "width": 832,
+  "height": 480,
+  "fps": 16,
+  "frames": 81,
+  "steps": 50,
+  "guidance": 5.0,
+  "seed": 20261222
+}
