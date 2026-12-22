@@ -1,0 +1,31 @@
+{
+  "format": "stink/direction/1",
+  "seed": 622410,
+  "steps": 50,
+  "guidance": 5.5,
+  "style": "One continuous high-frame-rate shot of a hand-inked anime film. Keep the endpoint artwork and silhouette, indigo night, painterly city depth, warm lantern reflections, restrained lime spill and violet shadows. Preserve the same costume, markings and proportions. Fine controlled outlines. Natural acceleration and follow-through.",
+  "negative": "new character, changing costume, melting face, extra limbs, missing digits, fused fingers, sliding soles, camera cut, double exposure, ghosting, strobing, plastic, flat vector shapes, static pose, text, logo, watermark",
+  "shots": [
+    {"name":"Sprint", "join":false, "keys":[[0,0],[47,12],[95,24]], "actions":[
+      "Rightward tracking wide shot. Pip pursues one luminous butterfly across rain-slick tiles. Three alternating sprint footfalls, arms opposing legs, tail lagging behind the pelvis. The far skyline moves much slower than the eaves.",
+      "Continue the sprint cadence for three more footfalls. The near sneaker bears his weight at the edge. Hips lower and the back leg folds for the leap. Maintain rightward momentum."]},
+    {"name":"Over the gap", "join":false, "keys":[[96,27],[118,35],[146,50]], "actions":[
+      "Low angle. Carry the jump upward toward the moon. Spread the arms and separate both legs. Let the hood and tail trail against gravity. Keep the green insect ahead.",
+      "Pass the apex in one parabola. Bring the lead foot down on the other roof at the very end. Knees yield, water fans out at contact and the tail swings up."]},
+    {"name":"Landing", "join":false, "keys":[[147,51],[206,64],[262,74]], "actions":[
+      "Tight three-quarter portrait. His head rises and settles after landing. His eyes open wide as the lime butterfly comes in from the right. Push in gently, lanterns softly out of focus.",
+      "Gaze converges on the approaching insect. It lands on his nose at the end. The smile starts in his cheeks. The light spreads across the muzzle."]},
+    {"name":"Sneeze", "join":true, "keys":[[262,74],[326,102],[334,108],[370,120]], "actions":[
+      "Hold the close-up. The nose twitches. Pip inhales, eyes squeeze shut, ears flatten and the muzzle tilts up. The wings flutter.",
+      "One fast sneeze. The muzzle snaps down and the insect lifts away to the right, leaving green sparks. Follow with the ears and forelock.",
+      "Recover with a small head recoil. The eyes reopen and follow the fading lights down right. The jaw softens."]},
+    {"name":"Fingertip", "join":false, "keys":[[371,121],[395,139],[447,142],[467,152]], "actions":[
+      "Locked macro. The index unfurls as the butterfly arcs down from upper right and touches the index tip on the last beat. The other three fingers curl under a relaxed thumb.",
+      "Hold the macro view and let the wrist yield a little. Wings slowly fan open. The small lime reflection broadens on the fur. Keep five digits.",
+      "The butterfly springs off toward the upper right. A few motes trail behind. The wrist relaxes as the fingertip loses its glow."]},
+    {"name":"Spiral", "join":false, "keys":[[468,153],[499,163],[531,171],[599,191]], "actions":[
+      "Reverse wide view. Pip sits on the roof and lowers the extended hand. Follow one insect multiplying into a curling spiral over the river. Keep the moon, bridge and skyline fixed.",
+      "The spiral blooms outward into a butterfly-shaped flare. Ripples of light illuminate the white stripe, wet tiles and river at the peak.",
+      "The flare breaks into a drifting swarm of luminous butterflies. Let the reflections subside slowly and the figure breathe as his tail settles. Hold the final composition."]}
+  ]
+}

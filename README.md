@@ -2,9 +2,17 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.6.1** · Python 3.11+ · Offline CPU core · Optional CUDA inference
+**0.6.2** · Python 3.11+ · Offline CPU core · Optional CUDA inference
 
 Animate a rig, time a sequence of drawings or direct a shot with a local video model. Mix sound on the picture clock and check the exported frames.
+
+## Prepare a painted sequence
+
+[Direct Rooftop Chase](docs/DIRECTION.md) with 20 key images and a 600-frame motion guide. Prepare the picture and sound on CPU, sample individual takes on CUDA, then check the joins and export. Artwork stays in a separate local kit.
+
+```sh
+python -m stink_studio.production check "$KIT"
+```
 
 ## Animate Rooftop Chase on CPU
 

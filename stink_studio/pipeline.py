@@ -104,7 +104,7 @@ def verify(doc, target):
         require(file_digest(path) == expected, path.name, "frame differs from project")
         hashes.append(expected)
     preview = file_digest(folder / "preview.mp4") if "preview.mp4" in entries else None
-    versions = [__version__, "0.6.0", "0.5.0"]
+    versions = [__version__, "0.6.1", "0.6.0", "0.5.0"]
     assets = {}
     if "audio" in doc:
         for name, data in soundtrack(doc).items():

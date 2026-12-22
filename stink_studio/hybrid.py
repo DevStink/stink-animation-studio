@@ -118,8 +118,8 @@ def assets(doc, rows, cues):
             "audio.wav": mix(doc["audio"], cues)}
 
 
-def manifest(doc, hashes, extra, preview):
-    return packed(dict(studio=__version__, project_sha256=digest(packed(doc)),
+def manifest(doc, hashes, extra, preview, version=__version__):
+    return packed(dict(studio=version, project_sha256=digest(packed(doc)),
                        frame_sha256=hashes, assets=extra, preview_sha256=preview))+b"\n"
 
 
@@ -189,7 +189,9 @@ def verify(doc, target, compare=False):
         extra[name] = digest(data)
         require(file_digest(folder/name) == extra[name], name, "changed asset")
     preview = file_digest(video) if video.exists() else None
-    require(file_digest(folder/"manifest.json") == digest(manifest(doc, hashes, extra, preview)),
+    recorded = file_digest(folder/"manifest.json")
+    require(any(recorded == digest(manifest(doc, hashes, extra, preview, v))
+                for v in (__version__, "0.6.1")),
             "verify", "manifest mismatch")
     if preview:
         encoding.inspect(folder, doc)

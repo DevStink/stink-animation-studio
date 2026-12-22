@@ -12,6 +12,8 @@ The following Wan-AI model cards identify the intended checkpoint families and l
 - First frame · [2.1 I2V 14B 480P](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P-Diffusers)
 - First and last frames · [2.1 FLF2V 14B 720P](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P-diffusers)
 
+The optional [snapshot helper](scripts/stage_weights.py) uses [huggingface_hub](https://github.com/huggingface/huggingface_hub/blob/main/LICENSE) (Apache-2.0) to fetch [revision 17c3076](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P-diffusers/commit/17c30769b1e0b5dcaa1799b117bf20a9c31f59d7) into operator storage.
+
 ## Adapted functions
 
 - **long motion** · [lllyasviel/FramePack](https://github.com/lllyasviel/FramePack/blob/97fe5dbe06ac1f337ece08935b1076a35eefeeb9/diffusers_helper/bucket_tools.py) · [Apache-2.0](https://github.com/lllyasviel/FramePack/blob/97fe5dbe06ac1f337ece08935b1076a35eefeeb9/LICENSE) — `motion_size` ports the 640 size table and tie handling to width-first coordinates.

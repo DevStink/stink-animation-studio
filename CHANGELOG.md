@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.2 · Painted keyframes and shot direction · 2026-12-22
+
+- Added offline preparation of six scenes with paired artwork, body and camera timing, a stereo mix and cue samples.
+- Added a resumable local sampling batch and a separate opt-in checkpoint download.
+- Added checks for shot joins, changes in pacing, image drift, repeated frames and export quality.
+- Retained verification for prior films and hybrid performances. GPU sampling awaits hardware validation.
+
 ## 0.6.1 · Hybrid animation · 2026-12-22
 
 - Added a CPU chase template with a shared character rig, seeded city, parallax, lighting and a stereo score.

@@ -86,32 +86,28 @@ def inputs(mode, first, last):
     return result
 
 
-def infer(doc, weights, first=None, last=None, offload=False):
-    from io import BytesIO
-    check_request(doc)
-    images = inputs(doc["mode"], first, last)
+class Session:
+    """Retain one local model across a batch. Metadata is copied for each pair."""
+    def __init__(self, weights, mode, offload=False):
+        self.config = (Path(weights).resolve(), mode, offload)
+        self.pipe, self.info = load(*self.config)
+
+
+def load(weights, mode, offload):
     info = runtime()
     missing = [name for name, installed in info["packages"].items() if not installed]
     require(not missing, "generation", f"missing optional packages {missing}")
     require(info["bfloat16"], "generation", "requires a BF16-capable CUDA device")
-    info.update(checkpoint(weights, doc["mode"]))
+    info.update(checkpoint(weights, mode))
     import torch
     from diffusers import AutoencoderKLWan, WanImageToVideoPipeline, WanPipeline
-    from PIL import Image, ImageOps
 
-    args = {}
-    for key, data in images.items():
-        with Image.open(BytesIO(data), formats=["PNG", "JPEG"]) as img:
-            require(img.width*img.height <= 16777216, key, "image too large")
-            args[key] = ImageOps.fit(ImageOps.exif_transpose(img).convert("RGB"),
-                                     (doc["width"], doc["height"]), Image.Resampling.LANCZOS)
-        info[key+"_sha256"] = sha256(data).hexdigest()
     path = str(Path(weights).resolve())
     local = dict(local_files_only=True, use_safetensors=True)
     components = dict(vae=AutoencoderKLWan.from_pretrained(
         path, subfolder="vae", torch_dtype=torch.float32, **local))
     cls = WanPipeline
-    if images:
+    if mode != "text":
         from transformers import CLIPVisionModel
         components["image_encoder"] = CLIPVisionModel.from_pretrained(
             path, subfolder="image_encoder", torch_dtype=torch.float32, **local)
@@ -122,6 +118,28 @@ def infer(doc, weights, first=None, last=None, offload=False):
     else:
         pipe.to("cuda")
     info["offload"] = offload
+    return pipe, info
+
+
+def infer(doc, weights, first=None, last=None, offload=False, session=None):
+    from io import BytesIO
+    check_request(doc)
+    images = inputs(doc["mode"], first, last)
+    require(weights is not None, "generation", "missing weights")
+    session = session or Session(weights, doc["mode"], offload)
+    require(session.config == (Path(weights).resolve(), doc["mode"], offload),
+            "generation", "different model or memory mode")
+    pipe, info = session.pipe, session.info.copy()
+    import torch
+    from PIL import Image, ImageOps
+
+    args = {}
+    for key, data in images.items():
+        with Image.open(BytesIO(data), formats=["PNG", "JPEG"]) as img:
+            require(img.width*img.height <= 16777216, key, "image too large")
+            args[key] = ImageOps.fit(ImageOps.exif_transpose(img).convert("RGB"),
+                                     (doc["width"], doc["height"]), Image.Resampling.LANCZOS)
+        info[key+"_sha256"] = sha256(data).hexdigest()
     with torch.inference_mode():
         frames = pipe(prompt=doc["prompt"], negative_prompt=doc.get("negative", ""),
                       width=doc["width"], height=doc["height"], num_frames=doc["frames"],

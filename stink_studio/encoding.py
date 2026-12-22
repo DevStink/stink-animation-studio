@@ -91,8 +91,8 @@ def hybrid_preview(folder, doc):
         (folder/name).unlink()
 
 
-def compare_frames(folder, doc):
-    """Compare the local preview with the verified vector sequence in presentation order."""
+def compare_frames(folder, doc, *, png=False):
+    """Compare the local preview with the verified source sequence in presentation order."""
     prefix = ["ffmpeg", "-v", "error", "-nostdin", "-xerror"]
     stamps = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0",
                              "-show_entries", "frame=best_effort_timestamp_time", "-of", "json",
@@ -105,7 +105,8 @@ def compare_frames(folder, doc):
     raw = run(prefix+["-i", "preview.mp4", "-an", "-f", "framehash", "-"], folder)
     frames = [line.split(",")[-1].strip() for line in raw.splitlines() if not line.startswith("#")]
     require(len(frames) == len(set(frames)) == doc["frames"], "preview", "missing or repeated frame")
-    report = run(prefix+["-framerate", str(doc["fps"]), "-i", "frame-%06d.svg",
+    report = run(prefix+["-framerate", str(doc["fps"]), "-i",
+                         "frame-%06d.png" if png else "frame-%06d.svg",
                          "-i", "preview.mp4", "-lavfi",
                          "[0:v]format=yuv420p[ref];[ref][1:v]ssim=stats_file=-:shortest=1",
                          "-an", "-f", "null", "-"], folder)
