@@ -4,7 +4,7 @@ The source of truth is the authored project. All timing uses integer frame indic
 
 1. `project.py` parses a closed JSON format. It rejects unknown properties and accepts a restricted vocabulary of vector commands.
 2. `timeline.py` uses binary search to sample independent transforms and reports the render plan.
-3. `composition.py` serializes validated shapes once and samples each layer at the requested tick. Labels are escaped.
+3. `composition.py` serializes validated shapes and samples each layer at the requested tick. Labels are escaped.
 4. `pipeline.py` stages outputs next to the destination. It publishes the run by renaming the completed directory after encoding succeeds. Use one writer per destination.
 5. `encoding.py` is the optional local video adapter. It sends fixed filenames to tools on PATH without a shell. Preview export needs the SVG decoder and an H.264 encoder.
 6. `framing.py` calculates frame sizes, grayscale values and highlight limits. `keyframes.py` rasterizes selected ticks through local FFmpeg and stages PNGs together with any pair prompt.
@@ -23,3 +23,9 @@ Expose the requested capability, such as pose control, in a project. Keep vendor
 `rig.py` evaluates the parent graph separately from paint order. A world transform places each local pivot exactly at its parent landmark. The same transform drives SVG rendering and landmark inspection. Tests check the serialized matrices against independently rotated points.
 
 Character projects use [format v2](CHARACTERS.md). Validation checks the data structure and graph. A full rig audit runs before a render, PNG export or verification. Legacy vector projects retain their transform strings and support manifests written by 0.1.0.
+
+## Stage rendering
+
+`environment.py` validates the [preset](ENVIRONMENT.md) against the paint order and rig, then writes a checked copy. `lighting.py` transforms the moving source into each surface’s local coordinates so illumination stays aligned across joints. Shadow masks use the current vector drawings. `atmosphere.py` samples smoke, stars and particles from the seed and normalized shot time. Any tick can be rendered independently.
+
+The stage uses original vector effects and the existing rig transforms. The optional local encoder uses the same SVG frames as the verifier.

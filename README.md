@@ -2,9 +2,22 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.3.0** · Python 3.11+ · CPU
+**0.4.0** · Python 3.11+ · CPU
 
 Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
+
+## Light a shot
+
+In *Moonrise*, a glowing butterfly lights Pip’s hand against a moonlit skyline. The same performance drives the hand, light and shadows.
+
+```sh
+python -m stink_studio bake examples/rooftop-wave.json examples/visitor.motion.json out/performance.json --fps 60
+python -m stink_studio stage out/performance.json examples/moonrise.environment.json out/moonrise.json
+python -m stink_studio render out/moonrise.json out/moonrise --mp4
+python -m stink_studio verify out/moonrise.json out/moonrise
+```
+
+Play `out/moonrise/preview.mp4`. [Adjust the light, shadows and smoke](docs/ENVIRONMENT.md) · [Open the preset](examples/moonrise.environment.json)
 
 ## Direct a shot
 
@@ -79,6 +92,7 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 | `validate FILE` | Check the version, fields, bounds, shapes and timing |
 | `plan FILE` | Read dimensions, duration, layer order and key count |
 | `bake FILE MOTION OUTPUT [--fps N]` | Compile motion into a new character project |
+| `stage FILE ENVIRONMENT OUTPUT` | Apply a lighting and atmosphere preset |
 | `rig FILE [--at T] [--master FILE]` | Inspect a frame or check every joint and reference pose |
 | `render FILE DIR [--mp4]` | Create a complete output directory |
 | `verify FILE DIR` | Rebuild frame hashes, check all files and inspect any preview |

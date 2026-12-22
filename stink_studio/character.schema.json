@@ -519,6 +519,9 @@
     },
     "character": {
       "$ref": "#/$defs/character"
+    },
+    "environment": {
+      "$ref": "environment.schema.json"
     }
   }
 }

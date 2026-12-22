@@ -10,6 +10,7 @@ from . import __version__, encoding, pipeline
 from .catalog import inventory
 from .keyframes import prepare
 from .motion import bake
+from .environment import stage
 from .project import load
 from .rig import Rig
 from .timeline import plan
@@ -27,6 +28,8 @@ def execute(args):
             out.write(data)
         return {"created": str(args.project)}
     doc = load(args.project)
+    if action == "stage":
+        return stage(doc, args.environment, args.output)
     if action == "bake":
         return bake(doc, args.motion, args.output, args.fps)
     if action == "rig":
@@ -57,6 +60,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
     sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    scene = sub.add_parser("stage", help="Apply a lighting and atmosphere file to a character shot")
+    scene.add_argument("project", type=Path)
+    scene.add_argument("environment", type=Path)
+    scene.add_argument("output", type=Path)
     motion = sub.add_parser("bake", help="Compile motion into an editable character project")
     motion.add_argument("project", type=Path)
     motion.add_argument("motion", type=Path)

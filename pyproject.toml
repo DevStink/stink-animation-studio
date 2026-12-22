@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stink-animation-studio"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.11"
 description = "Offline, frame-accurate vector animation tools for STINK Animation Studio"
 readme = "README.md"

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STINK Animation Studio environment v1",
+  "$defs": {
+    "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "point": {
+      "type": "array",
+      "items": {"type": "number", "minimum": -20000, "maximum": 20000},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "layerId": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}$"},
+    "size": {"type": "number", "minimum": 1, "maximum": 8192}
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "seed"],
+  "properties": {
+    "format": {"const": "stink/environment/1"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "sky": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["replace", "top", "horizon", "base", "moon", "radius", "color", "stars"],
+      "properties": {
+        "replace": {"$ref": "#/$defs/layerId"},
+        "top": {"$ref": "#/$defs/color"},
+        "horizon": {"$ref": "#/$defs/color"},
+        "base": {"$ref": "#/$defs/color"},
+        "moon": {"$ref": "#/$defs/point"},
+        "radius": {"$ref": "#/$defs/size"},
+        "color": {"$ref": "#/$defs/color"},
+        "stars": {"type": "integer", "minimum": 0, "maximum": 512}
+      }
+    },
+    "planes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer", "drift", "tint", "amount", "mist"],
+        "properties": {
+          "layer": {"$ref": "#/$defs/layerId"},
+          "drift": {"type": "number", "minimum": -1024, "maximum": 1024},
+          "tint": {"$ref": "#/$defs/color"},
+          "amount": {"$ref": "#/$defs/unit"},
+          "mist": {"$ref": "#/$defs/unit"},
+          "windows": {"$ref": "#/$defs/color"}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layer", "offset", "radius", "color", "power", "cycles", "pulse", "bloom"],
+      "properties": {
+        "layer": {"$ref": "#/$defs/layerId"},
+        "offset": {"$ref": "#/$defs/point"},
+        "radius": {"$ref": "#/$defs/size"},
+        "color": {"$ref": "#/$defs/color"},
+        "power": {"type": "number", "minimum": 0, "maximum": 4},
+        "cycles": {"type": "integer", "minimum": 1, "maximum": 32},
+        "pulse": {"$ref": "#/$defs/unit"},
+        "bloom": {"$ref": "#/$defs/unit"},
+        "replace_halo": {"$ref": "#/$defs/color"}
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layers", "ambient", "amount", "response", "rim", "width"],
+        "properties": {
+          "layers": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/layerId"},
+            "minItems": 1,
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "ambient": {"$ref": "#/$defs/color"},
+          "amount": {"$ref": "#/$defs/unit"},
+          "response": {"type": "number", "minimum": 0, "maximum": 3},
+          "rim": {"$ref": "#/$defs/color"},
+          "width": {"type": "number", "minimum": 0, "maximum": 24}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "shadows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["caster", "receiver", "offset", "softness", "color", "opacity", "travel"],
+        "properties": {
+          "caster": {"$ref": "#/$defs/layerId"},
+          "receiver": {"$ref": "#/$defs/layerId"},
+          "offset": {"$ref": "#/$defs/point"},
+          "softness": {"type": "number", "minimum": 0, "maximum": 64},
+          "color": {"$ref": "#/$defs/color"},
+          "opacity": {"$ref": "#/$defs/unit"},
+          "travel": {"type": "number", "minimum": 0, "maximum": 128}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "smoke": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["color", "opacity", "cycles", "wind", "rise", "size", "origin", "spread", "count"],
+        "properties": {
+          "color": {"$ref": "#/$defs/color"},
+          "opacity": {"$ref": "#/$defs/unit"},
+          "cycles": {"type": "integer", "minimum": 1, "maximum": 16},
+          "wind": {"type": "number", "minimum": -8192, "maximum": 8192},
+          "rise": {"$ref": "#/$defs/size"},
+          "size": {"$ref": "#/$defs/size"},
+          "origin": {"$ref": "#/$defs/point"},
+          "spread": {"type": "number", "minimum": 0, "maximum": 4096},
+          "count": {"type": "integer", "minimum": 1, "maximum": 64},
+          "before": {"$ref": "#/$defs/layerId"}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "particles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["color", "opacity", "cycles", "wind", "rise", "size", "count"],
+        "properties": {
+          "color": {"$ref": "#/$defs/color"},
+          "opacity": {"$ref": "#/$defs/unit"},
+          "cycles": {"type": "integer", "minimum": 1, "maximum": 16},
+          "wind": {"type": "number", "minimum": -8192, "maximum": 8192},
+          "rise": {"$ref": "#/$defs/size"},
+          "size": {"$ref": "#/$defs/size"},
+          "count": {"type": "integer", "minimum": 1, "maximum": 160},
+          "before": {"$ref": "#/$defs/layerId"}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "vignette": {"$ref": "#/$defs/unit"}
+  }
+}

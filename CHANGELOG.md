@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 · Environment, lighting and visual effects · 2026-12-22
+
+- Added `stage` and the editable Moonrise preset for character projects.
+- Added layered scenery, a moving light, rim lighting, masked cast shadows, drifting smoke and particles.
+- Added raster checks and a 600-frame comparison of character geometry and drawing exposures.
+- Preserved verification of earlier runs for projects without an environment.
+
 ## 0.3.0 · Motion and animation · 2026-12-22
 
 - Added two-bone inverse kinematics, staggered pose blending, four interpolation modes and damped follow-through.

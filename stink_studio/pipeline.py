@@ -86,13 +86,14 @@ def verify(doc, target):
         require(file_digest(path) == expected, path.name, "frame differs from project")
         hashes.append(expected)
     preview = file_digest(folder / "preview.mp4") if "preview.mp4" in entries else None
-    expected = packed(metadata(doc, hashes, preview)) + b"\n"
+    versions = [__version__]
+    if "environment" not in doc:
+        versions.extend(["0.3.0", "0.2.0"])
+        if doc["format"] == "stink/1":
+            versions.append("0.1.0")
     actual = file_digest(folder / "manifest.json")
-    if actual != digest(expected):
-        expected = packed(metadata(doc, hashes, preview, "0.2.0")) + b"\n"
-    if doc["format"] == "stink/1" and actual != digest(expected):
-        expected = packed(metadata(doc, hashes, preview, "0.1.0")) + b"\n"
-    require(actual == digest(expected), "manifest", "run mismatch")
+    require(any(actual == digest(packed(metadata(doc, hashes, preview, v)) + b"\n")
+                for v in versions), "manifest", "run mismatch")
     if preview:
         encoding.inspect(folder, doc)
     return {"verified": len(hashes), "preview_checked": bool(preview)}

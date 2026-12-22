@@ -1,0 +1,111 @@
+{
+  "format": "stink/environment/1",
+  "seed": 9432,
+  "sky": {
+    "replace": "dusk",
+    "top": "#060B2B",
+    "horizon": "#4B3684",
+    "base": "#FC7C95",
+    "moon": [125, 91],
+    "radius": 47,
+    "color": "#FFEDD4",
+    "stars": 121
+  },
+  "planes": [
+    {"layer": "cloud0", "drift": -3, "tint": "#6571CE", "amount": 0.78, "mist": 0},
+    {"layer": "cloud1", "drift": -4, "tint": "#6571CE", "amount": 0.78, "mist": 0},
+    {"layer": "cloud2", "drift": -5, "tint": "#6571CE", "amount": 0.78, "mist": 0},
+    {"layer": "roofs0", "drift": -4, "tint": "#7555B2", "amount": 0.34, "mist": 0.27, "windows": "#FFBB83"},
+    {"layer": "roofs1", "drift": -8, "tint": "#6348B8", "amount": 0.25, "mist": 0.14, "windows": "#FFBB83"},
+    {"layer": "roofs2", "drift": -14, "tint": "#142863", "amount": 0.42, "mist": 0.08, "windows": "#FFBB83"},
+    {"layer": "rail", "drift": -20, "tint": "#0A1131", "amount": 0.7, "mist": 0}
+  ],
+  "light": {
+    "layer": "butterfly",
+    "offset": [0, -22],
+    "radius": 345,
+    "color": "#C9FF67",
+    "power": 1.12,
+    "cycles": 4,
+    "pulse": 0.17,
+    "bloom": 0.34,
+    "replace_halo": "#CEFF72"
+  },
+  "surfaces": [
+    {"layers": ["tail"], "ambient": "#534991", "amount": 0.36, "response": 0, "rim": "#FFD5B7", "width": 3.7},
+    {"layers": ["far_sleeve", "upper", "torso"], "ambient": "#393880", "amount": 0.27, "response": 0.89, "rim": "#AEABFF", "width": 2.9},
+    {"layers": ["cord_a", "cord_b"], "ambient": "#524E80", "amount": 0.22, "response": 0.7, "rim": "#9DC9FF", "width": 0},
+    {"layers": ["head"], "ambient": "#6C65B9", "amount": 0.33, "response": 1.12, "rim": "#FFCEAA", "width": 3.1},
+    {"layers": ["gaze"], "ambient": "#625B94", "amount": 0.09, "response": 0.55, "rim": "#9DC9FF", "width": 0},
+    {"layers": ["tuft"], "ambient": "#A292F3", "amount": 0.22, "response": 0, "rim": "#FFE6BA", "width": 3.4},
+    {"layers": ["forearm", "cuff"], "ambient": "#343A92", "amount": 0.33, "response": 0.9, "rim": "#9AABFF", "width": 2.2},
+    {
+      "layers": [
+        "palm",
+        "little0",
+        "little1",
+        "little2",
+        "ring0",
+        "ring1",
+        "ring2",
+        "middle0",
+        "middle1",
+        "middle2",
+        "index0",
+        "index1",
+        "index2",
+        "thumb0",
+        "thumb1"
+      ],
+      "ambient": "#6054AF",
+      "amount": 0.44,
+      "response": 0.88,
+      "rim": "#9DC9FF",
+      "width": 0
+    }
+  ],
+  "shadows": [
+    {"caster": "head", "receiver": "torso", "offset": [9, 16], "softness": 5, "color": "#070620", "opacity": 0.67, "travel": 14},
+    {"caster": "head", "receiver": "cord_a", "offset": [9, 16], "softness": 5, "color": "#070620", "opacity": 0.63, "travel": 14},
+    {"caster": "head", "receiver": "cord_b", "offset": [9, 16], "softness": 5, "color": "#070620", "opacity": 0.63, "travel": 14},
+    {"caster": "tuft", "receiver": "head", "offset": [4, 10], "softness": 3, "color": "#070620", "opacity": 0.43, "travel": 14},
+    {"caster": "cord_a", "receiver": "torso", "offset": [4, 4], "softness": 2, "color": "#070620", "opacity": 0.6, "travel": 5},
+    {"caster": "cord_b", "receiver": "torso", "offset": [4, 4], "softness": 2, "color": "#070620", "opacity": 0.6, "travel": 5},
+    {"caster": "torso", "receiver": "tail", "offset": [-4, 16], "softness": 6, "color": "#070620", "opacity": 0.63, "travel": 5},
+    {"caster": "cuff", "receiver": "forearm", "offset": [2, 7], "softness": 2, "color": "#070620", "opacity": 0.6, "travel": 6},
+    {"caster": "cuff", "receiver": "palm", "offset": [1, -6], "softness": 2, "color": "#070620", "opacity": 0.33, "travel": 2}
+  ],
+  "smoke": [
+    {
+      "origin": [878, 491],
+      "wind": 17,
+      "rise": 276,
+      "size": 28,
+      "spread": 26,
+      "opacity": 0.2,
+      "color": "#C3C7FC",
+      "count": 21,
+      "cycles": 1,
+      "before": "rail"
+    },
+    {
+      "origin": [56, 482],
+      "wind": 7,
+      "rise": 256,
+      "size": 33,
+      "spread": 28,
+      "opacity": 0.17,
+      "color": "#ADB7FF",
+      "count": 21,
+      "cycles": 1,
+      "before": "tail"
+    },
+    {"origin": [981, 600], "wind": -142, "rise": 265, "size": 44, "spread": 52, "opacity": 0.21, "color": "#A7AAFF", "count": 21, "cycles": 1},
+    {"origin": [-32, 625], "wind": 183, "rise": 249, "size": 49, "spread": 40, "opacity": 0.2, "color": "#9BE6E0", "count": 21, "cycles": 1}
+  ],
+  "particles": [
+    {"color": "#9DEFFF", "size": 2, "opacity": 0.84, "count": 50, "cycles": 1, "rise": 166, "wind": -60, "before": "tail"},
+    {"color": "#FFCF85", "size": 3.4, "opacity": 0.74, "count": 24, "cycles": 1, "rise": 166, "wind": -60}
+  ],
+  "vignette": 0.48
+}
