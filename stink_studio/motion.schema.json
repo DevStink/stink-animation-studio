@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DevStink/stink-animation-studio/raw/main/stink_studio/motion.schema.json",
+  "title": "STINK Animation Studio motion score",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "curve": {
+      "enum": [
+        "flow",
+        "smooth",
+        "linear",
+        "hold"
+      ]
+    },
+    "angle": {
+      "type": "number",
+      "minimum": -3600,
+      "maximum": 3600
+    },
+    "gesture": {
+      "type": "object",
+      "required": [
+        "bank",
+        "keys",
+        "curve"
+      ],
+      "properties": {
+        "bank": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/id"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/angle"
+            },
+            "minProperties": 1,
+            "maxProperties": 128
+          },
+          "minProperties": 1,
+          "maxProperties": 128
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "pose"
+            ],
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/tick"
+              },
+              "pose": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "curve": {
+          "$ref": "#/$defs/curve"
+        },
+        "delay": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4095
+          },
+          "minProperties": 1,
+          "maxProperties": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "reach": {
+      "type": "object",
+      "required": [
+        "upper",
+        "lower",
+        "end",
+        "bend",
+        "curve",
+        "keys"
+      ],
+      "properties": {
+        "upper": {
+          "$ref": "#/$defs/id"
+        },
+        "lower": {
+          "$ref": "#/$defs/id"
+        },
+        "end": {
+          "$ref": "#/$defs/id"
+        },
+        "bend": {
+          "enum": [
+            "cw",
+            "ccw"
+          ]
+        },
+        "curve": {
+          "$ref": "#/$defs/curve"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "xy"
+            ],
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/tick"
+              },
+              "xy": {
+                "$ref": "character.schema.json#/$defs/point"
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        }
+      },
+      "additionalProperties": false
+    },
+    "spring": {
+      "type": "object",
+      "required": [
+        "part",
+        "driver",
+        "hz",
+        "damping",
+        "gain",
+        "bias"
+      ],
+      "properties": {
+        "part": {
+          "$ref": "#/$defs/id"
+        },
+        "driver": {
+          "$ref": "#/$defs/id"
+        },
+        "hz": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 60
+        },
+        "damping": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.9999
+        },
+        "gain": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 20
+        },
+        "bias": {
+          "$ref": "#/$defs/angle"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pin": {
+      "type": "object",
+      "required": [
+        "prop",
+        "part",
+        "landmark",
+        "offset",
+        "curve",
+        "keys"
+      ],
+      "properties": {
+        "prop": {
+          "$ref": "#/$defs/id"
+        },
+        "part": {
+          "$ref": "#/$defs/id"
+        },
+        "landmark": {
+          "$ref": "#/$defs/id"
+        },
+        "offset": {
+          "$ref": "character.schema.json#/$defs/point"
+        },
+        "curve": {
+          "$ref": "#/$defs/curve"
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "at",
+              "weight"
+            ],
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/tick"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "path_curve": {
+          "$ref": "#/$defs/curve"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "format",
+    "name",
+    "character"
+  ],
+  "properties": {
+    "format": {
+      "const": "stink/motion/1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "character": {
+      "$ref": "#/$defs/id"
+    },
+    "poses": {
+      "type": "array",
+      "items": {
+        "$ref": "character.schema.json#/$defs/pose"
+      },
+      "minItems": 1,
+      "maxItems": 128
+    },
+    "gestures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gesture"
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "reaches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reach"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "springs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spring"
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "pins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pin"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "character.schema.json#/$defs/layer"
+          },
+          {
+            "not": {
+              "required": [
+                "joint"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 16
+    }
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "gestures"
+      ]
+    },
+    {
+      "required": [
+        "reaches"
+      ]
+    },
+    {
+      "required": [
+        "springs"
+      ]
+    },
+    {
+      "required": [
+        "pins"
+      ]
+    }
+  ],
+  "dependentRequired": {
+    "pins": [
+      "props"
+    ]
+  }
+}

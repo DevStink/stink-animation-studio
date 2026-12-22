@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 · Motion and animation · 2026-12-22
+
+- Added two-bone inverse kinematics, staggered pose blending, four interpolation modes and damped follow-through.
+- Added weighted prop attachment and contact checks. The new sample uses the Rooftop Wave character master.
+- Added optional higher-rate baking with independent time and geometry checks.
+- Kept v1 and v2 projects readable and retained verification of manifests from 0.1.0 and 0.2.0.
+
 ## 0.2.0 · Character Master and rigging · 2026-12-22
 
 - Added anchored 2D joints, local pivots, drawing exposures and reference poses.

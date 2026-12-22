@@ -9,6 +9,7 @@ import sys
 from . import __version__, encoding, pipeline
 from .catalog import inventory
 from .keyframes import prepare
+from .motion import bake
 from .project import load
 from .rig import Rig
 from .timeline import plan
@@ -26,6 +27,8 @@ def execute(args):
             out.write(data)
         return {"created": str(args.project)}
     doc = load(args.project)
+    if action == "bake":
+        return bake(doc, args.motion, args.output, args.fps)
     if action == "rig":
         rig = Rig(doc)
         if args.master:
@@ -54,6 +57,11 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
     sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    motion = sub.add_parser("bake", help="Compile motion into an editable character project")
+    motion.add_argument("project", type=Path)
+    motion.add_argument("motion", type=Path)
+    motion.add_argument("output", type=Path)
+    motion.add_argument("--fps", type=int, help="Sample at a higher rate without extending the shot")
     rig = sub.add_parser("rig", help="Check every joint and reference pose or inspect one frame")
     rig.add_argument("project", type=Path)
     rig.add_argument("--master", type=Path, help="Compare design and attachments to a reference project")

@@ -88,6 +88,8 @@ def verify(doc, target):
     preview = file_digest(folder / "preview.mp4") if "preview.mp4" in entries else None
     expected = packed(metadata(doc, hashes, preview)) + b"\n"
     actual = file_digest(folder / "manifest.json")
+    if actual != digest(expected):
+        expected = packed(metadata(doc, hashes, preview, "0.2.0")) + b"\n"
     if doc["format"] == "stink/1" and actual != digest(expected):
         expected = packed(metadata(doc, hashes, preview, "0.1.0")) + b"\n"
     require(actual == digest(expected), "manifest", "run mismatch")

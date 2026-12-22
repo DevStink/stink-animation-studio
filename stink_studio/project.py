@@ -130,7 +130,7 @@ def _unique(pairs):
     return result
 
 
-def load(path):
+def read_json(path):
     path = Path(path)
     require(path.is_file(), str(path), "expected a regular project file")
     with path.open("rb") as handle:
@@ -140,4 +140,8 @@ def load(path):
         doc = json.loads(data.decode("utf-8"), object_pairs_hook=_unique)
     except RecursionError as exc:
         raise ValueError("project is nested too deeply") from exc
-    return validate(doc)
+    return doc
+
+
+def load(path):
+    return validate(read_json(path))

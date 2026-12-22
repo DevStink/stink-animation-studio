@@ -10,6 +10,10 @@ The source of truth is the authored project. All timing uses integer frame indic
 6. `framing.py` calculates frame sizes, grayscale values and highlight limits. `keyframes.py` rasterizes selected ticks through local FFmpeg and stages PNGs together with any pair prompt.
 7. `catalog.py` reads pinned source revisions and file IDs. Rendering and packaging run independently of the optional Git submodules.
 
+## Motion compilation
+
+`kinematics.py` implements interpolation, a damped oscillator and the two-bone solver. `motion.py` samples an authored score, checks the resulting shot against the master, and publishes a new project with an exclusive file link. The [baker](MOTION.md) accepts data only. Its output runs through the same renderer and verifier as a hand-keyed character.
+
 ## Extension boundary
 
 Expose the requested capability, such as pose control, in a project. Keep vendor selection, paths and build settings in the local runtime. Do not accept command strings from content. Add a capability only with a runnable implementation, sample, failure test, provenance and licensing review. Record unavailable backends explicitly. Never silently replace a missing model with a simulated result.

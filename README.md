@@ -2,9 +2,21 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.2.0** · Python 3.11+ · CPU
+**0.3.0** · Python 3.11+ · CPU
 
 Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
+
+## Direct a shot
+
+In *A Little Visitor*, a butterfly lands on Pip’s fingertip. Give the wrist a path, blend finger poses and let the hood cords and tail follow the character's motion. Bake the result at 60 fps and play `out/visitor/preview.mp4`.
+
+```sh
+python -m stink_studio bake examples/rooftop-wave.json examples/visitor.motion.json out/visitor.json --fps 60
+python -m stink_studio render out/visitor.json out/visitor --mp4
+python -m stink_studio verify out/visitor.json out/visitor
+```
+
+Video export uses FFmpeg with librsvg, libx264 and ffprobe. Omit `--mp4` for an offline SVG sequence. [Edit the motion](docs/MOTION.md) · [Open the example](examples/visitor.motion.json)
 
 ## Animate a character
 
@@ -66,6 +78,7 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 | `init FILE` | Create a starter without overwriting a project |
 | `validate FILE` | Check the version, fields, bounds, shapes and timing |
 | `plan FILE` | Read dimensions, duration, layer order and key count |
+| `bake FILE MOTION OUTPUT [--fps N]` | Compile motion into a new character project |
 | `rig FILE [--at T] [--master FILE]` | Inspect a frame or check every joint and reference pose |
 | `render FILE DIR [--mp4]` | Create a complete output directory |
 | `verify FILE DIR` | Rebuild frame hashes, check all files and inspect any preview |
