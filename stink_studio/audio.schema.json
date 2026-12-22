@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "STINK Animation Studio sound design v1",
+  "$defs": {
+    "unit": {"type": "number", "minimum": 0, "maximum": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}$"},
+    "point": {
+      "type": "array",
+      "items": {"type": "number", "minimum": -20000, "maximum": 20000},
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
+  "minProperties": 5,
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "seed", "level", "space"],
+  "properties": {
+    "format": {"const": "stink/audio/1"},
+    "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "level": {"type": "number", "minimum": 0, "maximum": 8},
+    "space": {"$ref": "#/$defs/unit"},
+    "wind": {"$ref": "#/$defs/unit"},
+    "city": {"$ref": "#/$defs/unit"},
+    "motions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["layer", "offset", "speed", "gain"],
+        "properties": {
+          "layer": {"$ref": "#/$defs/id"},
+          "offset": {"$ref": "#/$defs/point"},
+          "speed": {"type": "number", "minimum": 1, "maximum": 100000},
+          "gain": {"$ref": "#/$defs/unit"}
+        }
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer", "sound", "gain", "drawing"],
+            "properties": {
+              "layer": {"$ref": "#/$defs/id"},
+              "sound": {"enum": ["wing", "blink", "touch", "lift"]},
+              "gain": {"$ref": "#/$defs/unit"},
+              "drawing": {"$ref": "#/$defs/id"},
+              "speed": {"type": "number", "minimum": 1, "maximum": 100000}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer", "sound", "gain", "part", "landmark", "offset", "distance", "edge"],
+            "properties": {
+              "layer": {"$ref": "#/$defs/id"},
+              "sound": {"enum": ["wing", "blink", "touch", "lift"]},
+              "gain": {"$ref": "#/$defs/unit"},
+              "part": {"$ref": "#/$defs/id"},
+              "landmark": {"$ref": "#/$defs/id"},
+              "offset": {"$ref": "#/$defs/point"},
+              "distance": {"type": "number", "minimum": 0, "maximum": 4096},
+              "edge": {"enum": ["enter", "leave"]}
+            }
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 24
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clock", "gain", "notes"],
+      "properties": {
+        "clock": {"type": "integer", "minimum": 1, "maximum": 48000},
+        "gain": {"$ref": "#/$defs/unit"},
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["at", "voice", "pitch", "gain", "pan"],
+            "properties": {
+              "at": {"type": "integer", "minimum": 0, "maximum": 5760000},
+              "voice": {"enum": ["keys", "bass", "pluck", "kick", "brush", "hat"]},
+              "pitch": {"type": "integer", "minimum": 20, "maximum": 100},
+              "gain": {"$ref": "#/$defs/unit"},
+              "pan": {"type": "number", "minimum": -1, "maximum": 1}
+            }
+          },
+          "minItems": 1,
+          "maxItems": 2048
+        }
+      }
+    }
+  }
+}

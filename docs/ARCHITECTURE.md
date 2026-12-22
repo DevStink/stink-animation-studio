@@ -29,3 +29,7 @@ Character projects use [format v2](CHARACTERS.md). Validation checks the data st
 `environment.py` validates the [preset](ENVIRONMENT.md) against the paint order and rig, then writes a checked copy. `lighting.py` transforms the moving source into each surface’s local coordinates so illumination stays aligned across joints. Shadow masks use the current vector drawings. `atmosphere.py` samples smoke, stars and particles from the seed and normalized shot time. Any tick can be rendered independently.
 
 The stage uses original vector effects and the existing rig transforms. The optional local encoder uses the same SVG frames as the verifier.
+
+## Sound
+
+`audio.py` compiles the same rig states used for picture into sample offsets and continuous gain curves. `synthesis.py` generates the original score and effects in stereo using the standard library. [Sound projects](AUDIO.md) add two files to the atomic render. The optional encoder takes the rendered WAV and requires AAC support for these projects. Verification regenerates both files and checks the encoded stream clocks, sample rate, channel count and audio duration.

@@ -28,6 +28,8 @@ def execute(args):
             out.write(data)
         return {"created": str(args.project)}
     doc = load(args.project)
+    if action == "sound":
+        return stage(doc, args.audio, args.output, section="audio")
     if action == "stage":
         return stage(doc, args.environment, args.output)
     if action == "bake":
@@ -60,6 +62,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local rendering capabilities")
     sub.add_parser("licenses", help="Show source revisions, licenses and model notes")
+    sound = sub.add_parser("sound", help="Bind sound cues and a score to a character shot")
+    sound.add_argument("project", type=Path)
+    sound.add_argument("audio", type=Path)
+    sound.add_argument("output", type=Path)
     scene = sub.add_parser("stage", help="Apply a lighting and atmosphere file to a character shot")
     scene.add_argument("project", type=Path)
     scene.add_argument("environment", type=Path)

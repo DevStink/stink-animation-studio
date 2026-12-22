@@ -119,16 +119,20 @@ def check_environment(doc):
         unit(spec["vignette"], "vignette")
 
 
-def stage(doc, path, output):
+def stage(doc, path, output, *, section="environment"):
+    require(section in ("environment", "audio"), "stage", "unsupported section")
     require(doc["format"] == "stink/2", "stage", "requires a character project")
     output = Path(output)
     require(not output.exists() and not output.is_symlink(), str(output), "destination exists")
     staged = deepcopy(doc)
-    staged["environment"] = read_json(path)
+    staged[section] = read_json(path)
     validate(staged)
     rig = Rig(staged)
     rig.compare(Rig(doc))
     rig.audit()
+    if section == "audio":
+        from .audio import compile_cues
+        cues = compile_cues(staged)
     data = packed(staged) + b"\n"
     require(len(data) <= MAX_BYTES, "stage", "project exceeds 2 MB")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -136,5 +140,8 @@ def stage(doc, path, output):
         candidate = Path(tmp) / "scene.json"
         candidate.write_bytes(data)
         os.link(candidate, output)
+    if section == "audio":
+        return {"project": str(output), "samples": cues["samples"], "rate": cues["rate"],
+                "events": len(cues["events"]), "motion_tracks": len(cues["motions"])}
     return {"project": str(output), "frames": staged["frames"], "master_matched": True,
             "effects": sorted(set(staged["environment"]) - {"format", "seed"})}

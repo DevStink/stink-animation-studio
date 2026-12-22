@@ -80,7 +80,7 @@ def validate(doc):
     v2 = isinstance(doc, dict) and doc.get("format") == "stink/2"
     fields(doc, "project", ["format", "name", "width", "height", "fps", "frames",
                             "background", "layers"] + (["character"] if v2 else []),
-           ["environment"] if v2 else [])
+           ["environment", "audio"] if v2 else [])
     require(doc["format"] in ("stink/1", "stink/2"), "format", "expected stink/1 or stink/2")
     require(isinstance(doc["name"], str) and 1 <= len(doc["name"]) <= 100
             and doc["name"].isprintable(), "name", "expected a printable title")
@@ -123,6 +123,9 @@ def validate(doc):
         if "environment" in doc:
             from .environment import check_environment
             check_environment(doc)
+        if "audio" in doc:
+            from .audio import check_audio
+            check_audio(doc)
     return doc
 
 

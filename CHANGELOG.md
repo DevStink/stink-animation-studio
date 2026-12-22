@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 · Audio and sound effects · 2026-12-22
+
+- Added drawing cues, contact transitions, motion-driven fabric noise and stereo ambience.
+- Added original instruments and a two-bar score for Moonrise.
+- Added 48 kHz WAV, cue sheets, optional AAC previews and verification of audio assets and stream timing.
+- Kept earlier silent projects and manifests readable.
+
 ## 0.4.0 · Environment, lighting and visual effects · 2026-12-22
 
 - Added `stage` and the editable Moonrise preset for character projects.

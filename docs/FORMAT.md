@@ -33,6 +33,6 @@ Each key supplies a complete pose. Omitted x, y and angle default to zero. Scale
 
 ## Render contract
 
-Render to a new local directory. Output includes zero-based, six-digit SVG frames and a canonical manifest with SHA-256 hashes of normalized project JSON, individual SVGs and an optional silent MP4. Estimated SVG output is limited to 512 MB per run. Verify from the same project and studio version. Do not add unrelated files to the run. Use a fresh output path per job.
+Render to a new local directory. Output includes zero-based, six-digit SVG frames and a canonical manifest with SHA-256 hashes of normalized project JSON, individual SVGs and an optional MP4. Character shots with [audio](AUDIO.md) also include a WAV and a cue sheet, both hashed in the manifest. Estimated SVG output is limited to 512 MB per run. Verify from the same project and studio version. Do not add unrelated files to the run. Use a fresh output path per job.
 
-Verification compares each file with newly sampled SVG, checks the manifest, and inspects video dimensions, codec, rate and decoded frame count when present. A changed video alone fails its digest. The manifest is unsigned. It does not prove authorship, compare decoded pixels against the vectors or evaluate artistic quality.
+Verification rebuilds SVG, audio and cue files, checks the manifest, and inspects video dimensions, codec, rate and decoded frame count when present. A changed video alone fails its digest. The manifest is unsigned. It does not prove authorship, compare decoded pixels against the vectors or evaluate artistic quality.

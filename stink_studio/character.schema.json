@@ -522,6 +522,9 @@
     },
     "environment": {
       "$ref": "environment.schema.json"
+    },
+    "audio": {
+      "$ref": "audio.schema.json"
     }
   }
 }

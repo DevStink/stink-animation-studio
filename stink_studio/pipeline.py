@@ -4,6 +4,8 @@ import json
 import tempfile
 from pathlib import Path
 from . import __version__, encoding
+from .audio import compile_cues
+from .synthesis import mix
 from .composition import Composition
 from .timeline import plan
 from .project import require
@@ -31,11 +33,17 @@ def metadata(doc, hashes, preview, version=__version__):
             "frame_sha256": hashes, "preview_sha256": preview}
 
 
+def soundtrack(doc):
+    cues = compile_cues(doc)
+    return {"cues.json": packed(cues)+b"\n", "audio.wav": mix(doc["audio"], cues)}
+
+
 def render(doc, target, mp4=False):
     target = Path(target)
     require(not target.is_symlink() and not target.exists(), str(target), "destination exists")
     if mp4:
-        missing = [name for name, ok in encoding.doctor().items() if not ok]
+        missing = [name for name, ok in encoding.doctor().items()
+                   if not ok and (name != "aac_encoder" or "audio" in doc)]
         require(not missing, "mp4", f"missing {missing}")
     scene = Composition(doc)
     if scene.rig:
@@ -54,11 +62,19 @@ def render(doc, target, mp4=False):
             require(total <= 512_000_000, "render", "SVG output exceeds 512 MB")
             (work / filename(i)).write_bytes(data)
             hashes.append(digest(data))
+        assets = {}
+        if "audio" in doc:
+            for name, data in soundtrack(doc).items():
+                (work / name).write_bytes(data)
+                assets[name] = digest(data)
         preview = None
         if mp4:
             encoding.encode(work, doc)
             preview = file_digest(work / "preview.mp4")
-        (work / "manifest.json").write_bytes(packed(metadata(doc, hashes, preview)) + b"\n")
+        manifest = metadata(doc, hashes, preview)
+        if assets:
+            manifest["audio_sha256"] = assets
+        (work / "manifest.json").write_bytes(packed(manifest) + b"\n")
         require(not target.is_symlink() and not target.exists(), str(target), "destination exists")
         work.rename(target)
     return {"directory": str(target), "frames": len(hashes), "mp4": mp4}
@@ -73,6 +89,8 @@ def verify(doc, target):
         entries.add(path.name)
     names = {filename(i) for i in range(doc["frames"])}
     allowed = names | {"manifest.json"}
+    if "audio" in doc:
+        allowed.update(("cues.json", "audio.wav"))
     if "preview.mp4" in entries:
         allowed.add("preview.mp4")
     require(entries == allowed, "files", f"unexpected or missing {sorted(entries ^ allowed)[:4]}")
@@ -87,13 +105,24 @@ def verify(doc, target):
         hashes.append(expected)
     preview = file_digest(folder / "preview.mp4") if "preview.mp4" in entries else None
     versions = [__version__]
-    if "environment" not in doc:
+    assets = {}
+    if "audio" in doc:
+        for name, data in soundtrack(doc).items():
+            assets[name] = digest(data)
+            require(file_digest(folder / name) == assets[name], name, "audio differs from project")
+    else:
+        versions.append("0.4.0")
+    if "environment" not in doc and "audio" not in doc:
         versions.extend(["0.3.0", "0.2.0"])
         if doc["format"] == "stink/1":
             versions.append("0.1.0")
     actual = file_digest(folder / "manifest.json")
-    require(any(actual == digest(packed(metadata(doc, hashes, preview, v)) + b"\n")
+    extra = {"audio_sha256": assets} if assets else {}
+    require(any(actual == digest(packed(dict(metadata(doc, hashes, preview, v), **extra)) + b"\n")
                 for v in versions), "manifest", "run mismatch")
     if preview:
         encoding.inspect(folder, doc)
-    return {"verified": len(hashes), "preview_checked": bool(preview)}
+    result = {"verified": len(hashes), "preview_checked": bool(preview)}
+    if assets:
+        result["audio_verified"] = True
+    return result

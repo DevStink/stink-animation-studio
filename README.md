@@ -2,9 +2,23 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.4.0** · Python 3.11+ · CPU
+**0.5.0** · Python 3.11+ · CPU
 
 Make a vector animation from a small JSON project, render a frame sequence and check every frame against the source. The core runs offline with the Python standard library.
+
+## Add sound to a shot
+
+In *Moonrise*, wingbeats slow down as the butterfly lands. The sleeve follows the speed of the hand. The soundtrack combines these cues with rooftop ambience and an original electric piano score.
+
+```sh
+python -m stink_studio bake examples/rooftop-wave.json examples/visitor.motion.json out/acting.json --fps 60
+python -m stink_studio stage out/acting.json examples/moonrise.environment.json out/nightfall.json
+python -m stink_studio sound out/nightfall.json examples/moonrise.audio.json out/scored.json
+python -m stink_studio render out/scored.json out/scored --mp4
+python -m stink_studio verify out/scored.json out/scored
+```
+
+Play `out/scored/preview.mp4`. With no encoder installed, omit `--mp4` to get SVG frames, a stereo WAV and a cue sheet. [Sound design](docs/AUDIO.md) · [Edit the score](examples/moonrise.audio.json)
 
 ## Light a shot
 
@@ -92,6 +106,7 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 | `validate FILE` | Check the version, fields, bounds, shapes and timing |
 | `plan FILE` | Read dimensions, duration, layer order and key count |
 | `bake FILE MOTION OUTPUT [--fps N]` | Compile motion into a new character project |
+| `sound FILE AUDIO OUTPUT` | Attach a sound design and score to a character shot |
 | `stage FILE ENVIRONMENT OUTPUT` | Apply a lighting and atmosphere preset |
 | `rig FILE [--at T] [--master FILE]` | Inspect a frame or check every joint and reference pose |
 | `render FILE DIR [--mp4]` | Create a complete output directory |
