@@ -242,7 +242,7 @@ def verify(doc, folder, sheets=()):
     m = read_json(folder/"manifest.json")
     require(isinstance(m, dict) and m.get("project_sha256") == digest(packed(doc))
             and m.get("clock") == spec, "film", "project mismatch")
-    require(m.get("studio") == __version__, "film", "unexpected manifest version")
+    require(m.get("studio") in (__version__, "0.6.0"), "film", "unexpected manifest version")
     validate_source(doc, m.get("source"))
     hashes = [file_digest(folder/frame(i)) for i in range(len(timeline))]
     require(hashes == m.get("frame_sha256") and len(set(hashes)) > 1, "film", "changed frame")

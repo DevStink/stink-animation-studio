@@ -39,6 +39,12 @@ def execute(args):
         generation.check_request(source)
         return film.render(source, args.directory, weights=args.weights, first=args.first,
                            last=args.last, offload=args.offload)
+    if action in ("hybrid", "check-hybrid"):
+        from . import hybrid
+        doc = read_json(args.project)
+        if action == "hybrid":
+            return hybrid.render(doc, args.directory, args.mp4)
+        return hybrid.verify(doc, args.directory, compare=args.compare)
     doc = load(args.project)
     if action == "sound":
         return stage(doc, args.audio, args.output, section="audio")
@@ -120,15 +126,19 @@ def main(argv=None):
         ("init", "Write a new starter project"),
         ("validate", "Check project structure and limits"),
         ("plan", "Show timing, layer order and output dimensions"),
+        ("hybrid", "Simulate the rooftop chase"),
+        ("check-hybrid", "Rebuild motion, frames and sound"),
         ("render", "Render into a new directory"),
         ("verify", "Regenerate all SVG frames and compare with a run"),
     ]:
         command = sub.add_parser(action, help=help_text)
         command.add_argument("project", type=Path)
-        if action in ("render", "verify"):
+        if action in ("render", "verify", "hybrid", "check-hybrid"):
             command.add_argument("directory", type=Path)
-        if action == "render":
-            command.add_argument("--mp4", action="store_true", help="Also encode a silent H.264 preview")
+        if action == "check-hybrid":
+            command.add_argument("--compare", action="store_true", help="Compare every decoded frame to SVG")
+        if action in ("render", "hybrid"):
+            command.add_argument("--mp4", action="store_true", help="Also encode an H.264 preview")
     args = parser.parse_args(argv)
     try:
         print(json.dumps(execute(args), indent=2))

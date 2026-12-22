@@ -57,3 +57,65 @@ def encode(folder, doc):
          "-pix_fmt", "yuv420p", "-crf", "17", "-movflags", "+faststart", "preview.mp4"],
         folder)
     inspect(folder, doc)
+
+
+def rasterize(folder, fps, width, height):
+    """Decode one second per process. Preserve exact sample order across boundaries."""
+    from concurrent.futures import ThreadPoolExecutor
+    import os
+
+    def decode(i):
+        name = f"strip-{i:02d}.yuv"
+        run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-n", "-threads", "1",
+             "-framerate", str(fps), "-start_number", str(i*fps), "-i", "frame-%06d.svg",
+             "-frames:v", str(fps), "-threads", "1", "-pix_fmt", "yuv420p", "-f",
+             "rawvideo", name], folder)
+        require((folder/name).stat().st_size == width*height*fps*3//2,
+                "raster", "incomplete second")
+        return name
+    with ThreadPoolExecutor(max_workers=min(os.cpu_count() or 1, 7)) as pool:
+        return list(pool.map(decode, range(10)))
+
+
+def hybrid_preview(folder, doc):
+    strips = rasterize(folder, doc["fps"], doc["width"], doc["height"])
+    run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-n", "-f", "rawvideo",
+         "-video_size", f'{doc["width"]}x{doc["height"]}', "-framerate", str(doc["fps"]),
+         "-pixel_format", "yuv420p", "-i", "concat:"+"|".join(strips),
+         "-i", "audio.wav", "-map", "0:v", "-map", "1:a", "-c:a", "aac",
+         "-b:a", "384k", "-movie_timescale", str(RATE), "-c:v", "libx264",
+         "-pix_fmt", "yuv420p", "-crf", "15", "-movflags", "+faststart", "preview.mp4"],
+        folder)
+    inspect(folder, doc)
+    for name in strips:
+        (folder/name).unlink()
+
+
+def compare_frames(folder, doc):
+    """Compare the local preview with the verified vector sequence in presentation order."""
+    prefix = ["ffmpeg", "-v", "error", "-nostdin", "-xerror"]
+    stamps = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                             "-show_entries", "frame=best_effort_timestamp_time", "-of", "json",
+                             "preview.mp4"], folder)).get("frames", [])
+    require(len(stamps) == doc["frames"], "preview", "incomplete presentation timeline")
+    for i, item in enumerate(stamps):
+        time = Fraction(item.get("best_effort_timestamp_time", "-1"))
+        require(abs(time-Fraction(i, doc["fps"])) <= Fraction(1, 1000000),
+                f"frame {i}", "incorrect presentation time")
+    raw = run(prefix+["-i", "preview.mp4", "-an", "-f", "framehash", "-"], folder)
+    frames = [line.split(",")[-1].strip() for line in raw.splitlines() if not line.startswith("#")]
+    require(len(frames) == len(set(frames)) == doc["frames"], "preview", "missing or repeated frame")
+    report = run(prefix+["-framerate", str(doc["fps"]), "-i", "frame-%06d.svg",
+                         "-i", "preview.mp4", "-lavfi",
+                         "[0:v]format=yuv420p[ref];[ref][1:v]ssim=stats_file=-:shortest=1",
+                         "-an", "-f", "null", "-"], folder)
+    values = []
+    for line in report.splitlines():
+        fields = dict(p.split(":", 1) for p in line.split() if ":" in p)
+        require(fields.get("n") == str(len(values)+1), "preview", "bad comparison order")
+        value = float(fields.get("All", "nan"))
+        require(.95 <= value <= 1, f"frame {len(values)}", "low export similarity")
+        values.append(value)
+    require(len(values) == doc["frames"], "preview", "incomplete comparison")
+    return dict(decoded_distinct=len(frames), min_ssim=min(values),
+                lowest_frame=values.index(min(values)), mean_ssim=round(sum(values)/len(values), 7))

@@ -2,9 +2,20 @@
 
 ![Night Shift, an animated clapperboard above a city at night](docs/cover.svg)
 
-**0.6.0** · Python 3.11+ · Offline CPU core · Optional CUDA inference
+**0.6.1** · Python 3.11+ · Offline CPU core · Optional CUDA inference
 
 Animate a rig, time a sequence of drawings or direct a shot with a local video model. Mix sound on the picture clock and check the exported frames.
+
+## Animate Rooftop Chase on CPU
+
+Pip jumps across a gap, sneezes and offers a butterfly his fingertip. One articulated drawing, a moving camera and a persistent skyline share a ten-second timeline at 60 fps.
+
+```sh
+python -m stink_studio hybrid examples/rooftop-chase.hybrid.json out/chase --mp4
+python -m stink_studio check-hybrid examples/rooftop-chase.hybrid.json out/chase --compare
+```
+
+Play `out/chase/preview.mp4`. For SVG and WAV only, omit both flags. [Edit the chase and review the export](docs/HYBRID.md).
 
 ## Generate a shot
 
@@ -115,6 +126,8 @@ Optionally run `python -m pip install .` to register the `stink` command. Use `s
 | Command | Purpose |
 |---|---|
 | `engines` | Check optional inference packages and device support |
+| `hybrid FILE DIR [--mp4]` | Render a ten-second rooftop performance |
+| `check-hybrid FILE DIR [--compare]` | Replay the performance and optionally compare decoded frames |
 | `generate FILE DIR --weights PATH` | Sample a shot with optional first and last images |
 | `expose FILE DIR --sheet PNG` | Read one sheet per shot in order |
 | `check-film FILE DIR` | Check a film and optionally replay its sheets |

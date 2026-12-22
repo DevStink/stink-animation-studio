@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1 · Hybrid animation · 2026-12-22
+
+- Added a CPU chase template with a shared character rig, seeded city, parallax, lighting and a stereo score.
+- Added checks for joint motion, roof contacts, butterfly perches and camera framing across 600 ticks.
+- Added optional decoded preview comparisons and preserved verification of 0.6.0 films.
+
 ## 0.6.0 · Generative animation · 2026-12-22
 
 - Added experimental local video diffusion with text, initial-image and endpoint conditioning.

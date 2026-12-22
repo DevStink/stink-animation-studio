@@ -39,3 +39,7 @@ The stage uses original vector effects and the existing rig transforms. The opti
 `generation.py` validates conditioning, identifies the snapshot and passes the seed, prompt and optional reference frames to a lazy-loaded video pipeline. Runtime paths come from CLI flags. The vector renderer stays independent of the optional packages.
 
 `film.py` handles [film timing](GENERATION.md) for sampled images and for drawings supplied as sheets. Both publish PNGs, a manifest and an encoded preview from a temporary directory. The optional stereo score uses the absolute frame clock. Verification checks the recorded assets and can replay the original sheets without a GPU.
+
+## Hybrid chase
+
+`choreography.py` evaluates paths, joint constraints and damped motion at 60 Hz. Each state contains world positions for contact, gaze, camera, wing and limb controls. `cel.py` draws the rig. `rooftop.py` builds a seeded stage once and composes each state by index. `hybrid.py` checks all states before writing output, maps performance events to samples and stages the sequence with its soundtrack and manifest. The [chase recipe](HYBRID.md) uses the existing audio mixer and optional media adapter.
